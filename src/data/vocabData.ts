@@ -1,5 +1,7 @@
 import { VocabItem } from '../types/toeic';
 import { CORE_VOCAB_BATCH_2 } from './vocabBatch2';
+import { CORE_VOCAB_BATCH_3 } from './vocabBatch3';
+import { CORE_VOCAB_BATCH_4 } from './vocabBatch4';
 
 const CORE_VOCAB_BATCH_1: VocabItem[] = [
   // ===== PART 5 CORE 990 VOCAB =====
@@ -102,4 +104,6 @@ const CORE_VOCAB_BATCH_1: VocabItem[] = [
 export const CORE_VOCAB_LIST: VocabItem[] = [
   ...CORE_VOCAB_BATCH_1,
   ...CORE_VOCAB_BATCH_2,
+  ...CORE_VOCAB_BATCH_3,
+  ...CORE_VOCAB_BATCH_4,
 ];

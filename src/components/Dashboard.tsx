@@ -16,6 +16,7 @@ import { PART5_QUESTIONS } from '../data/part5Data';
 import { PART6_PASSAGES } from '../data/part6Data';
 import { PART7_SETS } from '../data/part7Data';
 import { MOCK_TEST_SETS } from '../data/mockTestData';
+import { CORE_VOCAB_LIST } from '../data/vocabData';
 
 interface DashboardProps {
   progress: MasteryProgress;
@@ -181,7 +182,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             className="btn btn-soft btn-sm"
             onClick={onOpenVocab}
           >
-            <BookMarked size={15} /> 990 기출 단어장 (150어휘)
+            <BookMarked size={15} /> 990 기출 단어장 ({CORE_VOCAB_LIST.length}어휘)
           </button>
           <button
             type="button"
