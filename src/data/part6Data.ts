@@ -4,6 +4,8 @@ import { PART6_BATCH_3 } from './part6Batch3';
 import { PART6_BATCH_4 } from './part6Batch4';
 import { PART6_BATCH_5 } from './part6Batch5';
 import { PART6_BATCH_6 } from './part6Batch6';
+import { PART6_BATCH_7 } from './part6Batch7';
+import { PART6_BATCH_8 } from './part6Batch8';
 
 const PART6_BATCH_1: Part6Passage[] = [
   {
@@ -255,4 +257,6 @@ export const PART6_PASSAGES: Part6Passage[] = [
   ...PART6_BATCH_4,
   ...PART6_BATCH_5,
   ...PART6_BATCH_6,
+  ...PART6_BATCH_7,
+  ...PART6_BATCH_8,
 ];
