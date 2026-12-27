@@ -7,6 +7,10 @@ import { PART5_BATCH_6 } from './part5Batch6';
 import { PART5_BATCH_7 } from './part5Batch7';
 import { PART5_BATCH_8 } from './part5Batch8';
 import { PART5_BATCH_9 } from './part5Batch9';
+import { PART5_BATCH_10 } from './part5Batch10';
+import { PART5_BATCH_11 } from './part5Batch11';
+import { PART5_BATCH_12 } from './part5Batch12';
+import { PART5_BATCH_13 } from './part5Batch13';
 
 const PART5_BATCH_1: Part5Question[] = [
   {
@@ -251,4 +255,8 @@ export const PART5_QUESTIONS: Part5Question[] = [
   ...PART5_BATCH_7,
   ...PART5_BATCH_8,
   ...PART5_BATCH_9,
+  ...PART5_BATCH_10,
+  ...PART5_BATCH_11,
+  ...PART5_BATCH_12,
+  ...PART5_BATCH_13,
 ];
