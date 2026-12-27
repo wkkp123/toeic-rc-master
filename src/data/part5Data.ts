@@ -1,6 +1,8 @@
 import { Part5Question } from '../types/toeic';
+import { PART5_BATCH_2 } from './part5Batch2';
+import { PART5_BATCH_3 } from './part5Batch3';
 
-export const PART5_QUESTIONS: Part5Question[] = [
+const PART5_BATCH_1: Part5Question[] = [
   {
     id: 'p5-1',
     part: 'part5',
@@ -231,4 +233,10 @@ export const PART5_QUESTIONS: Part5Question[] = [
       '한국어 해석("30일까지 제출해야 한다")에 이끌려 until을 고르는 함정입니다. 토익 시간 전치사 4대장(by 마감시점 / until 지속시점 / within 기간 이내 / for 숫자기간 동안)을 구분하세요.',
     translation: '비용 환급 요청은 모든 출장이 종료된 날로부터 30일 이내에 제출되어야 합니다.',
   },
+];
+
+export const PART5_QUESTIONS: Part5Question[] = [
+  ...PART5_BATCH_1,
+  ...PART5_BATCH_2,
+  ...PART5_BATCH_3,
 ];

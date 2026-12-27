@@ -1,4 +1,8 @@
 import { Part5Question, Part6Passage, Part7PassageSet } from '../types/toeic';
+import { MOCK_TEST_SET_2 } from './mockSet2';
+import { MOCK_TEST_SET_3 } from './mockSet3';
+import { MOCK_TEST_SET_4 } from './mockSet4';
+import { MOCK_TEST_SET_5 } from './mockSet5';
 
 export interface MockTestConfig {
   id: string;
@@ -12,7 +16,7 @@ export interface MockTestConfig {
 
 export const MOCK_TEST_SET: MockTestConfig = {
   id: 'mock-rc-mini-1',
-  title: '실전 RC 통합 모의고사 (압축 풀세트)',
+  title: '실전 RC 모의고사 1회 (압축 풀세트)',
   subtitle: 'Part 5 (6문항) + Part 6 (4문항) + Part 7 단일·이중 (7문항) = 총 17문항 · 제한시간 14분',
   totalMinutes: 14,
   part5: [
@@ -442,7 +446,8 @@ Marcus Bennett, Account Manager`,
           targetSeconds: 50,
           prompt: 'When is Oakridge Accounting expected to have its repaired printer back?',
           evidenceSnippets: [
-            'Option 2 — Full Overhaul ... Turnaround: 3 business days',
+            'Option 2 — Full Overhaul',
+            'Turnaround: 3 business days',
             'when your technician picks up our machine tomorrow morning, April 8.',
           ],
           paraphrases: [
@@ -523,3 +528,11 @@ Marcus Bennett, Account Manager`,
     },
   ],
 };
+
+export const MOCK_TEST_SETS: MockTestConfig[] = [
+  MOCK_TEST_SET,
+  MOCK_TEST_SET_2,
+  MOCK_TEST_SET_3,
+  MOCK_TEST_SET_4,
+  MOCK_TEST_SET_5,
+];

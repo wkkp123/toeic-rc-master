@@ -1,0 +1,443 @@
+import { Part7PassageSet } from '../types/toeic';
+
+export const PART7_BATCH_2: Part7PassageSet[] = [
+  {
+    id: 'p7-single-2',
+    part: 'part7',
+    setType: '단일 지문',
+    topic: '사내 메신저 대화 (의도 파악 문제 포함)',
+    docs: [
+      {
+        label: '단일 지문: Online Chat Discussion',
+        docType: 'Text Message Chain',
+        title: 'Product Launch Booth Setup — Team Channel',
+        headerMeta: ['Participants: Minji Kang, Liam Brooks, Sofia Patel', 'Date: October 3'],
+        paragraphs: [
+          'Minji Kang (9:12 A.M.): Morning everyone! I just arrived at Exhibition Hall B. The banner stand and demo tablets are already at Booth 204, but the power strip we requested isn’t here yet.',
+          'Liam Brooks (9:14 A.M.): I checked with the venue electrician ten minutes ago. They are running behind because two booths in Hall A needed rewiring. He promised to bring our extension cord by 9:45.',
+          'Sofia Patel (9:16 A.M.): Thanks, Liam. That still gives us plenty of time before doors open at 10:30. Minji, did the printed brochures arrive from QuickPrint?',
+          'Minji Kang (9:18 A.M.): Yes, three boxes are stacked under the counter. Wait — I just opened the top box and noticed the QR code on the back cover links to last year’s pricing page!',
+          'Sofia Patel (9:20 A.M.): Oh no! Don’t hand those out. I’ll call our web developer right now and ask him to redirect that old URL to the updated 2026 catalog page.',
+          'Liam Brooks (9:21 A.M.): Smart move. That way we don’t have to reprint anything.',
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 'p7-s2-q1',
+        number: 151,
+        category: '세부 이유 파악',
+        targetSeconds: 40,
+        prompt: 'Why has the power strip not been delivered to Booth 204 yet?',
+        evidenceSnippets: [
+          'They are running behind because two booths in Hall A needed rewiring.',
+        ],
+        paraphrases: [
+          {
+            passageText: 'running behind because two booths in Hall A needed rewiring',
+            choiceText: 'The electrician was delayed by unexpected work in another hall.',
+            note: 'running behind = delayed / Hall A = another hall (Minji is in Hall B)',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'The team forgot to submit an electrical request form.', explanation: '이미 요청(we requested)했음.' },
+          { key: 'B', text: 'The electrician was delayed by work in another hall.', explanation: '정답! Hall A의 두 부스 재배선 작업 때문에 전기 기사가 지연(running behind)되고 있음.' },
+          { key: 'C', text: 'Booth 204 was moved to Hall A at the last minute.', explanation: '부스 이동 언급 없음.', isTrap: true },
+          { key: 'D', text: 'The venue ran out of extension cords.', explanation: '9:45까지 가져다준다고 약속했으므로 품절 아님.' },
+        ],
+        answer: 'B',
+        formulaTitle: '대화문 이유 질문 → because 절 + 위치 대조(Hall B vs Hall A)',
+        threeSecRule: 'Liam의 9:14 메시지 "running behind because two booths in Hall A needed rewiring" → delayed by work in another hall(B)!',
+        csatTrapNote: '대화문에서는 화자 이름과 시간(9:14 A.M.)이 훌륭한 스캐닝 앵커입니다.',
+      },
+      {
+        id: 'p7-s2-q2',
+        number: 152,
+        category: '화자 의도 파악 (토익 신유형)',
+        targetSeconds: 45,
+        prompt: 'At 9:21 A.M., what does Mr. Brooks mean when he writes, "Smart move"?',
+        evidenceSnippets: [
+          'I’ll call our web developer right now and ask him to redirect that old URL to the updated 2026 catalog page.',
+          'Smart move. That way we don’t have to reprint anything.',
+        ],
+        paraphrases: [
+          {
+            passageText: 'redirect that old URL ... That way we don’t have to reprint anything.',
+            choiceText: 'He approves of Ms. Patel’s plan to fix the link online.',
+            note: '직전 발화(redirect old URL) + 직후 부연(don’t have to reprint)을 합쳐 의도 파악!',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'He agrees with relocating the booth to a busier aisle.', explanation: '부스 위치 이동(move)과 혼동 유도 함정!', isTrap: true },
+          { key: 'B', text: 'He approves of Ms. Patel’s plan to fix the link online.', explanation: '정답! 소피아가 옛 URL을 새 페이지로 리다이렉트해 재인쇄를 피하려는 해결책에 찬성하는 표현.' },
+          { key: 'C', text: 'He wants to hire a different printing company.', explanation: '재인쇄할 필요가 없다고 말함.' },
+          { key: 'D', text: 'He thinks the event should open later than 10:30.', explanation: '개장 시간 연기 언급 없음.' },
+        ],
+        answer: 'B',
+        formulaTitle: '의도 파악 문제 = 따옴표 발화의 바로 앞 1줄 + 바로 뒤 1줄만 정독!',
+        threeSecRule: '9:20 소피아의 해결책(redirect old URL) + 9:21 리암의 "Smart move. That way we don’t have to reprint" → B 즉시 정답!',
+        csatTrapNote: 'move라는 단어에 낚여 "이동하다(relocating)"를 고르는 전형적 동음이의어 함정(A)을 조심하세요.',
+      },
+      {
+        id: 'p7-s2-q3',
+        number: 153,
+        category: '세부 문제 파악',
+        targetSeconds: 40,
+        prompt: 'What problem did Ms. Kang discover with the brochures?',
+        evidenceSnippets: [
+          'the QR code on the back cover links to last year’s pricing page!',
+        ],
+        paraphrases: [
+          {
+            passageText: 'links to last year’s pricing page',
+            choiceText: 'Their QR code directs users to outdated information.',
+            note: 'last year’s pricing page → outdated information',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'Fewer boxes were delivered than ordered.', explanation: '수량 부족 언급 없음.' },
+          { key: 'B', text: 'The front cover colors were faded.', explanation: '인쇄 색상 불량 언급 없음.' },
+          { key: 'C', text: 'Their QR code directs users to outdated information.', explanation: '정답! 작년 가격 페이지(last year’s pricing page = outdated information)로 연결됨.' },
+          { key: 'D', text: 'They were accidentally delivered to Hall A.', explanation: '이미 Booth 204 카운터 아래에 있음.', isTrap: true },
+        ],
+        answer: 'C',
+        formulaTitle: 'last year’s ~ → outdated (토익 최빈출 패러프레이징)',
+        threeSecRule: '9:18 민지 메시지 "QR code links to last year’s pricing page" → outdated information(C) 10초 컷!',
+        csatTrapNote: 'last year’s / previous / old → outdated(구식의) 치환은 Part 7 단골입니다.',
+      },
+    ],
+  },
+  {
+    id: 'p7-single-3',
+    part: 'part7',
+    setType: '단일 지문',
+    topic: '온라인 가구점 배송 및 조립 안내 페이지',
+    docs: [
+      {
+        label: '단일 지문: Web Page',
+        docType: 'Customer Information Page',
+        title: 'NordicCraft Home — Delivery & Assembly Options',
+        headerMeta: ['www.nordiccraft-home.com/shipping'],
+        paragraphs: [
+          'Standard Curbside Delivery ($49): Available for all orders within the continental United States. Items are delivered in flat-packed boxes to your building’s ground-floor entrance within 5 to 7 business days. Curbside delivery is complimentary on purchases over $750.',
+          'White-Glove In-Room Service ($129): Our two-person crew carries your furniture into the room of your choice, performs complete assembly, and removes all cardboard and plastic packaging. Please note that stairs exceeding three flights without an elevator incur an additional $25 handling fee.',
+          'Scheduling & Rescheduling: Once your order leaves our regional warehouse, you will receive an SMS link to choose a two-hour delivery window. Changes to your selected window must be made at least 24 hours in advance; missed appointments are subject to a $35 redelivery charge.',
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 'p7-s3-q1',
+        number: 154,
+        category: '세부 조건 스캐닝',
+        targetSeconds: 45,
+        prompt: 'What is included in White-Glove In-Room Service?',
+        evidenceSnippets: [
+          'performs complete assembly, and removes all cardboard and plastic packaging.',
+        ],
+        paraphrases: [
+          {
+            passageText: 'removes all cardboard and plastic packaging',
+            choiceText: 'Disposal of shipping boxes and wrapping materials',
+            note: 'removes cardboard and plastic packaging → disposal of shipping boxes and wrapping materials',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'Next-day air shipping across the country', explanation: '익일 항공 배송 언급 없음.' },
+          { key: 'B', text: 'Disposal of shipping boxes and wrapping materials', explanation: '정답! 포장재(cardboard and plastic packaging) 수거·제거 포함.' },
+          { key: 'C', text: 'Free removal of the customer’s old furniture', explanation: '헌 가구 수거가 아니라 새 가구 포장재 제거(함정!).', isTrap: true },
+          { key: 'D', text: 'Free carrying up four flights of stairs without an elevator', explanation: '3층 초과 계단은 $25 추가 요금 발생.' },
+        ],
+        answer: 'B',
+        formulaTitle: '서비스 비교 표/웹페이지 = 해당 항목 문단만 직행 스캔',
+        threeSecRule: 'White-Glove 문단에서 "removes all cardboard and plastic packaging" → Disposal of shipping boxes(B)!',
+        csatTrapNote: 'removes packaging(포장재 제거)을 old furniture removal(헌 가구 수거)로 살짝 비트는 전형적 오답 함정(C)을 주의하세요.',
+      },
+      {
+        id: 'p7-s3-q2',
+        number: 155,
+        category: '비용 조건 확인',
+        targetSeconds: 45,
+        prompt: 'Under what circumstance would a customer pay a $35 fee?',
+        evidenceSnippets: [
+          'missed appointments are subject to a $35 redelivery charge.',
+        ],
+        paraphrases: [
+          {
+            passageText: 'missed appointments are subject to a $35 redelivery charge',
+            choiceText: 'If no one is available to receive the scheduled delivery',
+            note: 'missed appointments → no one is available to receive the delivery',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'If they purchase less than $750 worth of furniture', explanation: '그 경우 일반 배송비 $49.' },
+          { key: 'B', text: 'If they live on the fourth floor without an elevator', explanation: '계단 추가 요금은 $25.', isTrap: true },
+          { key: 'C', text: 'If no one is available to receive the scheduled delivery', explanation: '정답! 배송 약속을 놓치면(missed appointments) 재배송비 $35 부과.' },
+          { key: 'D', text: 'If they change their delivery window 48 hours early', explanation: '24시간 전 변경은 무료 가능.' },
+        ],
+        answer: 'C',
+        formulaTitle: '숫자($35) 스캐닝 = 1초 만에 위치 특정!',
+        threeSecRule: '지문에서 "$35"만 눈으로 찾으세요! 마지막 문장 "missed appointments → $35 redelivery charge" → C 확정!',
+        csatTrapNote: '금액($49, $129, $25, $35)이 여러 개 나올 때는 질문의 금액 숫자만 앵커로 찍으면 15초 만에 끝납니다.',
+      },
+      {
+        id: 'p7-s3-q3',
+        number: 156,
+        category: '세부 절차 확인',
+        targetSeconds: 40,
+        prompt: 'How do customers select their preferred delivery time?',
+        evidenceSnippets: [
+          'you will receive an SMS link to choose a two-hour delivery window.',
+        ],
+        paraphrases: [
+          {
+            passageText: 'receive an SMS link to choose a two-hour delivery window',
+            choiceText: 'Through a link sent via text message',
+            note: 'SMS = text message',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'By calling the regional warehouse directly', explanation: '전화 예약 언급 없음.' },
+          { key: 'B', text: 'Through a link sent via text message', explanation: '정답! SMS link = link sent via text message.' },
+          { key: 'C', text: 'By filling out a paper card at checkout', explanation: '종이 카드 언급 없음.' },
+          { key: 'D', text: 'By e-mailing the delivery crew', explanation: '이메일 언급 없음.', isTrap: true },
+        ],
+        answer: 'B',
+        formulaTitle: 'SMS = text message (토익 필수 동의어)',
+        threeSecRule: 'Scheduling 문단 첫 문장 "SMS link" → text message(B) 10초 컷!',
+        csatTrapNote: 'SMS → text message, online → on the Web site 같은 매체 동의어는 즉각 매칭하세요.',
+      },
+    ],
+  },
+  {
+    id: 'p7-single-4',
+    part: 'part7',
+    setType: '단일 지문',
+    topic: '신규 미술관 야간 개장 및 회원 행사 보도자료',
+    docs: [
+      {
+        label: '단일 지문: Press Release',
+        docType: 'Press Release',
+        title: 'Riverwalk Museum of Contemporary Art Introduces Friday Night Hours',
+        headerMeta: ['BOSTON — For Immediate Release | September 2'],
+        paragraphs: [
+          'Beginning October 3, the Riverwalk Museum of Contemporary Art will extend its Friday operating hours until 9:00 P.M., giving working professionals and students greater opportunity to experience its permanent collections and rotating exhibitions. Standard admission after 5:00 P.M. will be discounted by 50 percent, while museum members and visitors under 18 will continue to enter free of charge.',
+          'Each Friday evening will also feature live acoustic performances in the glass atrium curated in collaboration with the Boston Conservatory of Music, as well as light tapas and local beverages served at the Sculpture Courtyard Cafe.',
+          'The extended hours launch alongside the museum’s autumn headliner, "Light & Shadow: Architectural Photography Since 1970," which brings together 140 rare prints from private collections across Europe and North America. Timed-entry tickets for the photography exhibit may be reserved online up to two weeks in advance.',
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 'p7-s4-q1',
+        number: 157,
+        category: '세부 정보 파악',
+        targetSeconds: 45,
+        prompt: 'What will change at the Riverwalk Museum starting October 3?',
+        evidenceSnippets: [
+          'will extend its Friday operating hours until 9:00 P.M.',
+          'Standard admission after 5:00 P.M. will be discounted by 50 percent',
+        ],
+        paraphrases: [
+          {
+            passageText: 'extend its Friday operating hours until 9:00 P.M.',
+            choiceText: 'It will stay open later once a week.',
+            note: 'extend Friday operating hours → stay open later once a week',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'It will stay open later once a week.', explanation: '정답! 매주 금요일(once a week) 오후 9시까지 연장 개장.' },
+          { key: 'B', text: 'All visitors will receive free admission on Fridays.', explanation: '회원과 18세 미만만 무료, 일반 성인은 50% 할인(함정!).', isTrap: true },
+          { key: 'C', text: 'The permanent collections will close for renovation.', explanation: '상설 전시 폐쇄 언급 없음.' },
+          { key: 'D', text: 'The Sculpture Courtyard Cafe will be relocated.', explanation: '카페 이전 언급 없음.' },
+        ],
+        answer: 'A',
+        formulaTitle: 'Friday → once a week / extend operating hours → stay open later',
+        threeSecRule: '첫 문장 "extend its Friday operating hours until 9:00 P.M." → stay open later once a week(A)!',
+        csatTrapNote: 'every Friday를 보기에 once a week로, every two weeks를 biweekly로 바꾸는 빈도 패러프레이징에 익숙해지세요.',
+      },
+      {
+        id: 'p7-s4-q2',
+        number: 158,
+        category: '세부 협업/내용 확인',
+        targetSeconds: 40,
+        prompt: 'What is the role of the Boston Conservatory of Music in the Friday evening program?',
+        evidenceSnippets: [
+          'live acoustic performances in the glass atrium curated in collaboration with the Boston Conservatory of Music',
+        ],
+        paraphrases: [
+          {
+            passageText: 'live acoustic performances ... curated in collaboration with',
+            choiceText: 'It helps organize live musical performances.',
+            note: 'curated in collaboration with → helps organize',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'It sponsors free admission for university students.', explanation: '학생 무료 후원 언급 없음.' },
+          { key: 'B', text: 'It helps organize live musical performances.', explanation: '정답! 유리 아트리움의 라이브 어쿠스틱 공연을 공동 기획(curated in collaboration with).' },
+          { key: 'C', text: 'It supplies catering for the courtyard cafe.', explanation: '카페 음식 공급 언급 없음.' },
+          { key: 'D', text: 'It lent 140 rare photographs for the autumn exhibit.', explanation: '사진은 유럽·북미 개인 소장품에서 대여.', isTrap: true },
+        ],
+        answer: 'B',
+        formulaTitle: '고유명사 앵커(Boston Conservatory of Music) 1초 스캔!',
+        threeSecRule: '2문단에서 대문자 고유명사 Boston Conservatory of Music 발견 → live acoustic performances → B 확정!',
+        csatTrapNote: '고유명사는 패러프레이징할 수 없어서 지문에서 가장 빨리 찾을 수 있는 치트키입니다.',
+      },
+      {
+        id: 'p7-s4-q3',
+        number: 159,
+        category: '세부 절차 확인',
+        targetSeconds: 40,
+        prompt: 'What is stated about the "Light & Shadow" exhibition?',
+        evidenceSnippets: [
+          'Timed-entry tickets for the photography exhibit may be reserved online up to two weeks in advance.',
+        ],
+        paraphrases: [
+          {
+            passageText: 'may be reserved online up to two weeks in advance',
+            choiceText: 'Advance online booking is available.',
+            note: 'reserved online in advance → advance online booking',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'It features works exclusively by Boston artists.', explanation: '유럽 및 북미 개인 소장품.' },
+          { key: 'B', text: 'Advance online booking is available.', explanation: '정답! 최대 2주 전까지 온라인으로 시간 지정 티켓 사전 예약 가능.' },
+          { key: 'C', text: 'Photography inside the atrium is prohibited.', explanation: '언급 없음.' },
+          { key: 'D', text: 'Tickets are only sold at the door on Fridays.', explanation: '온라인 사전 예약 가능이므로 반대.', isTrap: true },
+        ],
+        answer: 'B',
+        formulaTitle: '따옴표 전시명("Light & Shadow") 스캔 → 마지막 문장 확인',
+        threeSecRule: '3문단 마지막 문장 "reserved online up to two weeks in advance" → Advance online booking(B)!',
+        csatTrapNote: 'only sold at the door(현장 판매 전용) 같은 극단적 한정어(only, exclusively, never)는 오답 확률이 매우 높습니다.',
+      },
+    ],
+  },
+  {
+    id: 'p7-double-2',
+    part: 'part7',
+    setType: '이중 지문',
+    topic: '채용 공고 + 지원자 커버레터 (자격 요건 연계)',
+    docs: [
+      {
+        label: '지문 1: Job Posting',
+        docType: 'Job Advertisement',
+        title: 'Senior Supply Chain Coordinator — Meridian BioLabs (San Diego)',
+        headerMeta: ['Posted: April 10 | Application Deadline: April 30'],
+        paragraphs: [
+          'Meridian BioLabs seeks a detail-oriented Senior Supply Chain Coordinator to oversee cold-chain logistics for our diagnostic kits across North America and Asia.',
+          'Key Requirements: Bachelor’s degree in Supply Chain Management, Logistics, or Industrial Engineering; minimum 5 years of experience in pharmaceutical or medical device logistics; fluency in English and working proficiency in Mandarin or Japanese; hands-on mastery of SAP Inventory modules.',
+          'Compensation & Benefits: Competitive base salary ($88,000–$102,000), annual performance bonus, comprehensive health coverage, and relocation assistance for out-of-state candidates.',
+          'How to Apply: Send a résumé, cover letter, and two professional references to careers@meridianbiolabs.com with the subject line "SC-204 Coordinator."',
+        ],
+      },
+      {
+        label: '지문 2: Cover Letter',
+        docType: 'E-mail / Cover Letter',
+        title: 'Application for Position SC-204',
+        headerMeta: [
+          'From: Jinwoo Han <jhan.logistics@gmail.com>',
+          'To: careers@meridianbiolabs.com',
+          'Date: April 24',
+          'Subject: SC-204 Coordinator',
+        ],
+        paragraphs: [
+          'Dear Hiring Manager,',
+          'I am writing to apply for the Senior Supply Chain Coordinator role at Meridian BioLabs. I hold a bachelor’s degree in Industrial Engineering and have spent the past six years managing temperature-controlled medical shipments at Pacific MedTech in Seattle.',
+          'In my current position, I led the migration to SAP Inventory 4.0, reducing cold-storage spoilage by 18 percent across our Tokyo and Osaka distribution hubs. Having worked closely with our Japanese partners for four years, I communicate comfortably in Japanese in addition to English.',
+          'I have attached my résumé and contact details for two former supervisors. Because I am currently based in Washington State, I would welcome the opportunity to discuss relocation timelines during an interview.',
+          'Sincerely, Jinwoo Han',
+        ],
+      },
+    ],
+    questions: [
+      {
+        id: 'p7-d2-q1',
+        number: 181,
+        category: '이중 지문 연계 (자격·혜택 매칭)',
+        isCrossReference: true,
+        targetSeconds: 50,
+        prompt: 'What benefit offered by Meridian BioLabs is Mr. Han likely to qualify for?',
+        evidenceSnippets: [
+          'relocation assistance for out-of-state candidates.',
+          'Because I am currently based in Washington State, I would welcome the opportunity to discuss relocation timelines',
+        ],
+        paraphrases: [
+          {
+            passageText: 'San Diego (California) + based in Washington State → out-of-state candidate',
+            choiceText: 'Financial support for moving to San Diego',
+            note: 'relocation assistance = financial support for moving / Washington State ≠ California(San Diego)',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'Tuition reimbursement for an engineering degree', explanation: '학비 지원 언급 없음.' },
+          { key: 'B', text: 'Financial support for moving to San Diego', explanation: '정답! 근무지는 샌디에이고(캘리포니아)이고 지원자는 워싱턴주(타주: out-of-state) 거주 중이므로 이주 지원(relocation assistance) 대상!' },
+          { key: 'C', text: 'A company car for local commuting', explanation: '법인 차량 언급 없음.' },
+          { key: 'D', text: 'Paid Japanese language classes', explanation: '이미 일본어 능통하며 어학 지원 언급 없음.', isTrap: true },
+        ],
+        answer: 'B',
+        formulaTitle: '이중 지문 연계: 지문 1 타주 지원자 혜택 + 지문 2 현재 거주지(Washington State)',
+        threeSecRule: '지문 1(San Diego, relocation assistance for out-of-state) + 지문 2(currently based in Washington State) → moving support(B)!',
+        csatTrapNote: 'relocation assistance → support for moving은 채용 지문의 필수 패러프레이징입니다.',
+      },
+      {
+        id: 'p7-d2-q2',
+        number: 182,
+        category: '세부 경력 패러프레이징',
+        targetSeconds: 45,
+        prompt: 'What did Mr. Han accomplish at Pacific MedTech?',
+        evidenceSnippets: [
+          'reducing cold-storage spoilage by 18 percent across our Tokyo and Osaka distribution hubs.',
+        ],
+        paraphrases: [
+          {
+            passageText: 'reducing cold-storage spoilage by 18 percent',
+            choiceText: 'He lowered product waste in refrigerated shipments.',
+            note: 'cold-storage spoilage → product waste in refrigerated shipments',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'He opened a new warehouse in San Diego.', explanation: '시애틀 근무, 도쿄·오사카 허브 관리.' },
+          { key: 'B', text: 'He lowered product waste in refrigerated shipments.', explanation: '정답! 냉장 보관 손상/폐기율(cold-storage spoilage)을 18% 줄임.' },
+          { key: 'C', text: 'He designed diagnostic kits for hospitals.', explanation: '진단 키트 설계가 아니라 물류 관리.', isTrap: true },
+          { key: 'D', text: 'He trained staff to speak Mandarin.', explanation: '중국어가 아니라 일본어 사용.' },
+        ],
+        answer: 'B',
+        formulaTitle: 'cold-storage spoilage → waste in refrigerated shipments',
+        threeSecRule: '지문 2 두 번째 문단 "reducing cold-storage spoilage by 18 percent" → lowered product waste(B)!',
+        csatTrapNote: 'spoilage(부패/손상)를 waste(손실/폐기)로, temperature-controlled/cold-storage를 refrigerated로 바꾸는 동의어에 주목하세요.',
+      },
+      {
+        id: 'p7-d2-q3',
+        number: 183,
+        category: '이중 지문 연계 (지원 요건 충족 여부)',
+        isCrossReference: true,
+        targetSeconds: 50,
+        prompt: 'What is true about Mr. Han’s application?',
+        evidenceSnippets: [
+          'Application Deadline: April 30',
+          'Send a résumé, cover letter, and two professional references',
+          'Subject: SC-204 Coordinator',
+          'Date: April 24',
+          'I have attached my résumé and contact details for two former supervisors.',
+        ],
+        paraphrases: [
+          {
+            passageText: 'April 24 ≤ April 30 + résumé + cover letter + two former supervisors + Subject SC-204 Coordinator',
+            choiceText: 'It satisfies all submission instructions listed in the job posting.',
+            note: '마감일 준수 + 제목 형식 일치 + 이력서·커버레터·추천인 2명 모두 제출 완료!',
+          },
+        ],
+        choices: [
+          { key: 'A', text: 'It was submitted after the April deadline.', explanation: '마감은 4월 30일, 제출일은 4월 24일(마감 전).' },
+          { key: 'B', text: 'It is missing the required professional references.', explanation: '전 상사 2명의 연락처(two former supervisors) 첨부함.', isTrap: true },
+          { key: 'C', text: 'It satisfies all submission instructions listed in the job posting.', explanation: '정답! 마감일, 이메일 제목(SC-204 Coordinator), 이력서·커버레터·추천인 2명 요건을 모두 충족.' },
+          { key: 'D', text: 'He lacks the required years of logistics experience.', explanation: '최소 5년 요구, 지원자는 6년 경력.' },
+        ],
+        answer: 'C',
+        formulaTitle: '채용 공고 연계 체크리스트: 마감일 / 경력 연수 / 첨부 서류 / 제목 형식',
+        threeSecRule: '마감(4/24 ≤ 4/30), 경력(6년 ≥ 5년), 추천인(2명 첨부), 제목(SC-204 Coordinator) 모두 OK → C 확정!',
+        csatTrapNote: 'two professional references를 본문에서 two former supervisors(전 상사 2명)로 패러프레이징해 함정(B)을 팠습니다.',
+      },
+    ],
+  },
+];

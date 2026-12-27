@@ -14,6 +14,7 @@ import { MasteryProgress, PartType } from '../types/toeic';
 import { PART5_QUESTIONS } from '../data/part5Data';
 import { PART6_PASSAGES } from '../data/part6Data';
 import { PART7_SETS } from '../data/part7Data';
+import { MOCK_TEST_SETS } from '../data/mockTestData';
 
 interface DashboardProps {
   progress: MasteryProgress;
@@ -275,12 +276,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </span>
           </div>
           <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 6 }}>
-            실전 RC 모의고사 모드 (신규 17문항 압축 풀세트 · 14분)
+            실전 RC 모의고사 모드 ({MOCK_TEST_SETS.length}개 회차 · 총 {MOCK_TEST_SETS.length * 17}문항)
           </h3>
           <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
-            파트별 드릴과 겹치지 않는 전용 실전 문항으로 구성했습니다. 실제
-            시험처럼 OMR 네비게이터, 플래그(검토 표시), 카운트다운 타이머로
-            응시하고 990 마스터의 파트별 정밀 진단을 받아보세요.
+            파트별 드릴({allIds.length}문항)과 겹치지 않는 전용 실전 모의고사 5회분으로 구성했습니다.
+            숫자키(1~4)와 Space바로 초고속 풀이하고, 회차별 495점 환산 최고 기록과 990 마스터 오답 리뷰를 확인하세요.
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -7,13 +7,16 @@ import {
   CheckCircle2,
   Clock,
   Flag,
+  Keyboard,
   Play,
   RotateCcw,
   Send,
   Sparkles,
+  Trophy,
   XCircle,
+  Zap,
 } from 'lucide-react';
-import { MOCK_TEST_SET } from '../data/mockTestData';
+import { MOCK_TEST_SETS } from '../data/mockTestData';
 import {
   ChoiceItem,
   ChoiceKey,
@@ -25,6 +28,13 @@ import {
 import { renderHighlightedText, renderPart6Body } from '../utils/highlight';
 
 type MockPhase = 'intro' | 'running' | 'result' | 'review';
+
+interface MockRecord {
+  bestScore: number;
+  bestCorrect: number;
+  total: number;
+  attempts: number;
+}
 
 interface UnifiedQuestion {
   index: number;
@@ -46,12 +56,45 @@ interface UnifiedQuestion {
   p7Set?: Part7PassageSet;
 }
 
+const MOCK_HISTORY_KEY = 'toeic-rc-990-mock-history-v1';
+
+const KEY_TO_CHOICE: Record<string, ChoiceKey> = {
+  '1': 'A',
+  '2': 'B',
+  '3': 'C',
+  '4': 'D',
+  a: 'A',
+  b: 'B',
+  c: 'C',
+  d: 'D',
+};
+
+const CHOICE_TO_NUM: Record<ChoiceKey, string> = {
+  A: '1',
+  B: '2',
+  C: '3',
+  D: '4',
+};
+
 export const MockTestView: React.FC = () => {
+  const [selectedSetIdx, setSelectedSetIdx] = useState(0);
+  const currentSet = MOCK_TEST_SETS[selectedSetIdx];
+
+  const [history, setHistory] = useState<Record<string, MockRecord>>(() => {
+    try {
+      const raw = localStorage.getItem(MOCK_HISTORY_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore
+    }
+    return {};
+  });
+
   const allQuestions: UnifiedQuestion[] = useMemo(() => {
     const list: UnifiedQuestion[] = [];
     let idx = 0;
 
-    MOCK_TEST_SET.part5.forEach((q, i) => {
+    currentSet.part5.forEach((q, i) => {
       list.push({
         index: idx++,
         id: q.id,
@@ -68,7 +111,7 @@ export const MockTestView: React.FC = () => {
       });
     });
 
-    MOCK_TEST_SET.part6.forEach((p) => {
+    currentSet.part6.forEach((p) => {
       p.questions.forEach((q) => {
         list.push({
           index: idx++,
@@ -88,7 +131,7 @@ export const MockTestView: React.FC = () => {
       });
     });
 
-    MOCK_TEST_SET.part7.forEach((set) => {
+    currentSet.part7.forEach((set) => {
       set.questions.forEach((q) => {
         list.push({
           index: idx++,
@@ -110,15 +153,51 @@ export const MockTestView: React.FC = () => {
     });
 
     return list;
-  }, []);
+  }, [currentSet]);
 
-  const totalSeconds = MOCK_TEST_SET.totalMinutes * 60;
+  const totalSeconds = currentSet.totalMinutes * 60;
   const [phase, setPhase] = useState<MockPhase>('intro');
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, ChoiceKey>>({});
   const [flagged, setFlagged] = useState<Record<string, boolean>>({});
   const [remainingSec, setRemainingSec] = useState(totalSeconds);
   const [usedSec, setUsedSec] = useState(0);
+  const [autoAdvance, setAutoAdvance] = useState(false);
+
+  const saveScoreToHistory = useCallback(
+    (finalAnswers: Record<string, ChoiceKey>) => {
+      const totalCorrect = allQuestions.filter((q) => finalAnswers[q.id] === q.answer).length;
+      const estimatedRC = Math.min(
+        495,
+        Math.max(150, Math.round(((totalCorrect / allQuestions.length) * 495) / 5) * 5)
+      );
+      setHistory((prev) => {
+        const existing = prev[currentSet.id];
+        const next: Record<string, MockRecord> = {
+          ...prev,
+          [currentSet.id]: {
+            bestScore: Math.max(existing?.bestScore ?? 0, estimatedRC),
+            bestCorrect: Math.max(existing?.bestCorrect ?? 0, totalCorrect),
+            total: allQuestions.length,
+            attempts: (existing?.attempts ?? 0) + 1,
+          },
+        };
+        try {
+          localStorage.setItem(MOCK_HISTORY_KEY, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+        return next;
+      });
+    },
+    [allQuestions, currentSet.id]
+  );
+
+  const submitTest = useCallback(() => {
+    setUsedSec(totalSeconds - remainingSec);
+    saveScoreToHistory(answers);
+    setPhase('result');
+  }, [answers, remainingSec, saveScoreToHistory, totalSeconds]);
 
   useEffect(() => {
     if (phase !== 'running') return;
@@ -136,19 +215,79 @@ export const MockTestView: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [phase, totalSeconds]);
 
-  const startTest = () => {
+  const startTest = (setIdx = selectedSetIdx) => {
+    setSelectedSetIdx(setIdx);
     setAnswers({});
     setFlagged({});
     setCurrentIdx(0);
-    setRemainingSec(totalSeconds);
+    setRemainingSec(MOCK_TEST_SETS[setIdx].totalMinutes * 60);
     setUsedSec(0);
     setPhase('running');
   };
 
-  const submitTest = () => {
-    setUsedSec(totalSeconds - remainingSec);
-    setPhase('result');
-  };
+  const handleSelectChoice = useCallback(
+    (qId: string, key: ChoiceKey) => {
+      setAnswers((prev) => ({ ...prev, [qId]: key }));
+      if (autoAdvance && currentIdx < allQuestions.length - 1) {
+        window.setTimeout(() => {
+          setCurrentIdx((idx) => Math.min(idx + 1, allQuestions.length - 1));
+        }, 180);
+      }
+    },
+    [autoAdvance, currentIdx, allQuestions.length]
+  );
+
+  // Keyboard shortcuts during running & review
+  useEffect(() => {
+    if (phase !== 'running' && phase !== 'review') return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      const lower = e.key.toLowerCase();
+      const q = allQuestions[currentIdx];
+
+      if (phase === 'running' && KEY_TO_CHOICE[lower] && q) {
+        e.preventDefault();
+        handleSelectChoice(q.id, KEY_TO_CHOICE[lower]);
+        return;
+      }
+
+      if (e.code === 'Space' || e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault();
+        if (currentIdx < allQuestions.length - 1) {
+          setCurrentIdx((i) => i + 1);
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (currentIdx > 0) {
+          setCurrentIdx((i) => i - 1);
+        }
+        return;
+      }
+
+      if (phase === 'running' && lower === 'f' && q) {
+        e.preventDefault();
+        setFlagged((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [phase, currentIdx, allQuestions, handleSelectChoice]);
 
   const formatTime = (sec: number) => {
     const m = Math.floor(sec / 60);
@@ -156,62 +295,70 @@ export const MockTestView: React.FC = () => {
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
-  // Intro screen
+  // Intro screen with 5 Mock Test Sets
   if (phase === 'intro') {
     return (
-      <div style={{ maxWidth: 820, margin: '0 auto' }}>
-        <div className="card" style={{ padding: 32 }}>
-          <span className="badge badge-indigo" style={{ marginBottom: 12 }}>
-            실전 통합 RC 모의고사 · 전용 문항
-          </span>
-          <h2 style={{ fontSize: '1.55rem', fontWeight: 800, marginBottom: 8 }}>
-            {MOCK_TEST_SET.title}
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: 24 }}>
-            {MOCK_TEST_SET.subtitle}
-          </p>
-
-          <div className="grid-3" style={{ marginBottom: 24 }}>
-            <div style={{ background: 'var(--surface-subtle)', padding: 16, borderRadius: 12 }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                Part 5 (6문항)
-              </div>
-              <div style={{ fontSize: '1.15rem', fontWeight: 800, marginTop: 4 }}>목표 2분 컷</div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: 4 }}>
-                품사·전치사·자동사 3초 공식 적용
-              </div>
-            </div>
-            <div style={{ background: 'var(--surface-subtle)', padding: 16, borderRadius: 12 }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                Part 6 (4문항)
-              </div>
-              <div style={{ fontSize: '1.15rem', fontWeight: 800, marginTop: 4 }}>목표 2분 30초</div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: 4 }}>
-                문법 즉시 처리 + 문장 삽입 흐름
-              </div>
-            </div>
-            <div style={{ background: 'var(--surface-subtle)', padding: 16, borderRadius: 12 }}>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-                Part 7 (단일3 + 이중4)
-              </div>
-              <div style={{ fontSize: '1.15rem', fontWeight: 800, marginTop: 4 }}>목표 9분 30초</div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: 4 }}>
-                스캐닝 + 이중 지문 금액·일정 연계
-              </div>
+      <div style={{ maxWidth: 960, margin: '0 auto' }}>
+        <div className="card" style={{ padding: 28 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+            <div>
+              <span className="badge badge-indigo" style={{ marginBottom: 8 }}>
+                실전 통합 RC 모의고사 · 총 {MOCK_TEST_SETS.length}개 회차 (85문항)
+              </span>
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 800 }}>
+                응시할 모의고사 회차를 선택하세요
+              </h2>
             </div>
           </div>
 
-          <div className="callout-trap" style={{ marginBottom: 24 }}>
-            <strong>💡 990 마스터의 실전 시험 팁:</strong> 모르는 Part 5 문제에서 30초 이상 고민하지 마세요! <strong>검토 표시(Flag)</strong>를 눌러두고 Part 7까지 끝까지 푸는 것이 점수를 50점 이상 높입니다.
+          <div className="grid-2" style={{ marginBottom: 22 }}>
+            {MOCK_TEST_SETS.map((set, idx) => {
+              const rec = history[set.id];
+              const isSelected = idx === selectedSetIdx;
+              return (
+                <button
+                  key={set.id}
+                  type="button"
+                  className={`mock-set-card ${isSelected ? 'selected' : ''}`}
+                  onClick={() => setSelectedSetIdx(idx)}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span className={`badge ${isSelected ? 'badge-indigo' : 'badge-slate'}`}>
+                      제 {idx + 1}회
+                    </span>
+                    {rec ? (
+                      <span className="badge badge-emerald">
+                        <Trophy size={12} /> 최고 {rec.bestScore}점 ({rec.bestCorrect}/{rec.total})
+                      </span>
+                    ) : (
+                      <span className="badge badge-slate">미응시</span>
+                    )}
+                  </div>
+                  <div style={{ fontWeight: 800, fontSize: '1.02rem', color: 'var(--text)' }}>
+                    {set.title}
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                    Part 5 (6Q) · Part 6 (4Q) · Part 7 단일·이중 (7Q) · {set.totalMinutes}분
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="callout-trap" style={{ marginBottom: 20 }}>
+            <strong>💡 990 마스터의 실전 키보드 팁:</strong> 모의고사 중{' '}
+            <strong>숫자키 1~4</strong>로 답안을 고르고 <strong>Space바</strong>로 다음 문제로
+            넘어가면 마우스 이동 없이 실전 속도를 극대화할 수 있습니다. <strong>F키</strong>로
+            검토 표시(Flag)를 남겨두세요!
           </div>
 
           <button
             type="button"
             className="btn btn-primary"
             style={{ width: '100%', padding: '14px 20px', fontSize: '1rem' }}
-            onClick={startTest}
+            onClick={() => startTest(selectedSetIdx)}
           >
-            <Play size={18} /> 14분 실전 타이머 시작하기
+            <Play size={18} /> {currentSet.title} — {currentSet.totalMinutes}분 타이머 시작하기
           </button>
         </div>
       </div>
@@ -231,8 +378,10 @@ export const MockTestView: React.FC = () => {
     const s7 = partStats('part7');
     const totalCorrect = s5.correct + s6.correct + s7.correct;
     const totalPct = Math.round((totalCorrect / allQuestions.length) * 100);
-    // Realistic TOEIC RC scale estimation (out of 495)
-    const estimatedRC = Math.min(495, Math.max(150, Math.round((totalCorrect / allQuestions.length) * 495 / 5) * 5));
+    const estimatedRC = Math.min(
+      495,
+      Math.max(150, Math.round(((totalCorrect / allQuestions.length) * 495) / 5) * 5)
+    );
 
     const weakest = [
       { label: 'Part 5 (문법·어휘 3초 컷)', pct: s5.pct },
@@ -243,17 +392,26 @@ export const MockTestView: React.FC = () => {
     return (
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
         <div className="card" style={{ padding: 30, marginBottom: 20 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 16,
+            }}
+          >
             <div>
               <span className="badge badge-emerald" style={{ marginBottom: 8 }}>
-                <Award size={13} /> 실전 RC 모의고사 성적 리포트
+                <Award size={13} /> {currentSet.title} 성적 리포트
               </span>
               <h2 style={{ fontSize: '1.6rem', fontWeight: 800 }}>
-                예상 RC 환산 점수: <span style={{ color: 'var(--primary)' }}>{estimatedRC}</span> / 495점
+                예상 RC 환산 점수:{' '}
+                <span style={{ color: 'var(--primary)' }}>{estimatedRC}</span> / 495점
               </h2>
               <p style={{ color: 'var(--text-secondary)', marginTop: 4 }}>
-                총 {allQuestions.length}문항 중 <strong>{totalCorrect}문항 정답</strong> ({totalPct}%) · 소요 시간{' '}
-                <strong>{formatTime(usedSec)}</strong> / {MOCK_TEST_SET.totalMinutes}:00
+                총 {allQuestions.length}문항 중 <strong>{totalCorrect}문항 정답</strong> ({totalPct}%) ·
+                소요 시간 <strong>{formatTime(usedSec)}</strong> / {currentSet.totalMinutes}:00
               </p>
             </div>
 
@@ -268,8 +426,11 @@ export const MockTestView: React.FC = () => {
               >
                 <Sparkles size={16} /> 990 마스터 오답·하이라이트 리뷰
               </button>
-              <button type="button" className="btn btn-secondary" onClick={startTest}>
+              <button type="button" className="btn btn-secondary" onClick={() => startTest(selectedSetIdx)}>
                 <RotateCcw size={16} /> 다시 응시
+              </button>
+              <button type="button" className="btn btn-soft" onClick={() => setPhase('intro')}>
+                다른 회차 선택
               </button>
             </div>
           </div>
@@ -300,8 +461,8 @@ export const MockTestView: React.FC = () => {
             <div className="master-panel-body">
               <p style={{ fontSize: '0.94rem' }}>
                 {totalPct >= 90
-                  ? '이미 RC 450+ 만점권 실력입니다! 오답 리뷰에서 킬러 함정과 이중 지문 계산 연계만 한 번 더 점검하면 실전 990이 코앞입니다.'
-                  : `현재 가장 보완이 필요한 구간은 [${weakest.label}] (정답률 ${weakest.pct}%)입니다. 아래 '990 마스터 오답·하이라이트 리뷰'를 눌러 틀린 문항의 3초 단서와 패러프레이징 치환을 바로 확인하세요!`}
+                  ? '이미 RC 450+ 만점권 실력입니다! 오답 리뷰에서 킬러 함정과 이중 지문 계산 연계만 한 번 더 점검하고 다음 회차에 도전하세요.'
+                  : `현재 가장 보완이 필요한 구간은 [${weakest.label}] (정답률 ${weakest.pct}%)입니다. '990 마스터 오답·하이라이트 리뷰'를 눌러 틀린 문항의 3초 단서와 패러프레이징 치환을 바로 확인하세요!`}
               </p>
             </div>
           </div>
@@ -333,7 +494,7 @@ export const MockTestView: React.FC = () => {
         type="button"
         disabled={isReview}
         className={`choice-btn ${cls}`}
-        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: c.key }))}
+        onClick={() => handleSelectChoice(q.id, c.key)}
       >
         <span className="choice-key">{c.key}</span>
         <div style={{ flex: 1 }}>
@@ -350,6 +511,7 @@ export const MockTestView: React.FC = () => {
               </span>
             )}
             {isReview && c.isTrap && !isCorrect && <span className="badge badge-amber">함정</span>}
+            {!isReview && <span className="kbd-key kbd-hint">{CHOICE_TO_NUM[c.key]}</span>}
           </div>
           {isReview && (
             <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: 5 }}>
@@ -386,7 +548,7 @@ export const MockTestView: React.FC = () => {
             className={`btn btn-sm ${flagged[q.id] ? 'btn-soft' : 'btn-secondary'}`}
             onClick={() => setFlagged((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
           >
-            <Flag size={14} /> {flagged[q.id] ? '검토 표시됨' : '검토 표시'}
+            <Flag size={14} /> {flagged[q.id] ? '검토 표시됨 (F)' : '검토 표시 (F)'}
           </button>
         )}
       </div>
@@ -472,7 +634,7 @@ export const MockTestView: React.FC = () => {
             className="btn btn-primary"
             onClick={() => setCurrentIdx((i) => i + 1)}
           >
-            다음 <ArrowRight size={16} />
+            다음 (Space) <ArrowRight size={16} />
           </button>
         ) : !isReview ? (
           <button type="button" className="btn btn-primary" onClick={submitTest}>
@@ -491,7 +653,8 @@ export const MockTestView: React.FC = () => {
     <div>
       {/* Sticky Exam Top Bar */}
       <div className="mock-topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <span className="badge badge-slate">{currentSet.title.split(' (')[0]}</span>
           {!isReview ? (
             <span
               className={`badge ${
@@ -503,15 +666,25 @@ export const MockTestView: React.FC = () => {
             </span>
           ) : (
             <span className="badge badge-emerald" style={{ fontSize: '0.9rem', padding: '6px 12px' }}>
-              <Sparkles size={15} /> 990 마스터 오답·하이라이트 리뷰 모드
+              <Sparkles size={15} /> 990 마스터 오답·하이라이트 리뷰
             </span>
           )}
           <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-            응답 현황: {answeredCount} / {allQuestions.length}
+            응답: {answeredCount} / {allQuestions.length}
           </span>
         </div>
 
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+          {!isReview && (
+            <button
+              type="button"
+              className={`btn btn-sm ${autoAdvance ? 'btn-soft' : 'btn-secondary'}`}
+              onClick={() => setAutoAdvance((v) => !v)}
+              title="답안 선택 시 자동으로 다음 문항으로 이동"
+            >
+              <Zap size={14} /> 자동 넘김 {autoAdvance ? 'ON' : 'OFF'}
+            </button>
+          )}
           {!isReview ? (
             <button type="button" className="btn btn-primary btn-sm" onClick={submitTest}>
               <Send size={14} /> 시험 제출 ({answeredCount}/{allQuestions.length})
@@ -551,7 +724,7 @@ export const MockTestView: React.FC = () => {
         </div>
       </div>
 
-      {/* Content Area: Part 5 centered, Part 6 & 7 split-pane */}
+      {/* Content Area */}
       {q.part === 'part5' && (
         <div style={{ maxWidth: 840, margin: '0 auto' }}>{renderQuestionCard()}</div>
       )}
@@ -626,6 +799,29 @@ export const MockTestView: React.FC = () => {
           {renderQuestionCard()}
         </div>
       )}
+
+      {/* Shortcut Guide Bar */}
+      <div className="shortcut-bar">
+        <span className="shortcut-item" style={{ fontWeight: 700, color: 'var(--text-secondary)' }}>
+          <Keyboard size={15} /> 실전 단축키:
+        </span>
+        {!isReview && (
+          <span className="shortcut-item">
+            <span className="kbd-key">1</span>~<span className="kbd-key">4</span> 답안 선택
+          </span>
+        )}
+        <span className="shortcut-item">
+          <span className="kbd-key">Space</span> / <span className="kbd-key">→</span> 다음 문항
+        </span>
+        <span className="shortcut-item">
+          <span className="kbd-key">←</span> 이전 문항
+        </span>
+        {!isReview && (
+          <span className="shortcut-item">
+            <span className="kbd-key">F</span> 검토 표시
+          </span>
+        )}
+      </div>
     </div>
   );
 };
