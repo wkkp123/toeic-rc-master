@@ -3,6 +3,9 @@ import { MOCK_TEST_SET_2 } from './mockSet2';
 import { MOCK_TEST_SET_3 } from './mockSet3';
 import { MOCK_TEST_SET_4 } from './mockSet4';
 import { MOCK_TEST_SET_5 } from './mockSet5';
+import { MOCK_TEST_SET_6 } from './mockSet6';
+import { MOCK_TEST_SET_7 } from './mockSet7';
+import { MOCK_TEST_SET_8 } from './mockSet8';
 
 export interface MockTestConfig {
   id: string;
@@ -535,4 +538,7 @@ export const MOCK_TEST_SETS: MockTestConfig[] = [
   MOCK_TEST_SET_3,
   MOCK_TEST_SET_4,
   MOCK_TEST_SET_5,
+  MOCK_TEST_SET_6,
+  MOCK_TEST_SET_7,
+  MOCK_TEST_SET_8,
 ];

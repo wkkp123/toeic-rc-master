@@ -1,0 +1,513 @@
+import { MockTestConfig } from './mockTestData';
+
+export const MOCK_TEST_SET_7: MockTestConfig = {
+  id: 'mock-rc-mini-7',
+  title: '실전 RC 모의고사 7회 (압축 풀세트)',
+  subtitle: 'Part 5 (6문항) + Part 6 (4문항) + Part 7 단일·이중 (7문항) = 총 17문항 · 제한시간 14분',
+  totalMinutes: 14,
+  part5: [
+    {
+      id: 'm7-p5-1',
+      part: 'part5',
+      category: '품사 자리 3초 컷',
+      difficulty: '기본',
+      targetSeconds: 10,
+      sentence:
+        'The revised packaging design significantly improves the _______ of fragile glass bottles during long-distance shipping.',
+      cluePhrases: ['the', 'of fragile glass bottles'],
+      choices: [
+        { key: 'A', text: 'protect', explanation: '동사.' },
+        { key: 'B', text: 'protective', explanation: '형용사.' },
+        { key: 'C', text: 'protection', explanation: '정답! [the + 명사(protection) + of] = 깨지기 쉬운 유리병의 보호!' },
+        { key: 'D', text: 'protectively', explanation: '부사.' },
+      ],
+      answer: 'C',
+      formulaTitle: 'the + [명사] + of',
+      threeSecRule: '관사 the와 전치사 of 사이 → 명사 protection 2초 컷!',
+      csatTrapNote: 'the ___ of는 토익 Part 5에서 가장 확실한 2초 공식입니다.',
+      translation: '개정된 포장 디자인은 장거리 배송 중 깨지기 쉬운 유리병의 보호 성능을 크게 향상시킵니다.',
+    },
+    {
+      id: 'm7-p5-2',
+      part: 'part5',
+      category: '전치사 vs 접속사',
+      difficulty: '중급',
+      targetSeconds: 15,
+      sentence:
+        '_______ all safety inspectors sign the final clearance form, the renovated factory wing cannot open for production.',
+      cluePhrases: ['all safety inspectors sign the final clearance form,'],
+      choices: [
+        { key: 'A', text: 'Unless', explanation: '정답! [Unless + S + V] = 모든 안전 검사관이 서명하지 않는 한(열 수 없다)!' },
+        { key: 'B', text: 'Without', explanation: '전치사(절 불가)!', isTrap: true },
+        { key: 'C', text: 'Except for', explanation: '전치사.' },
+        { key: 'D', text: 'Despite', explanation: '전치사.' },
+      ],
+      answer: 'A',
+      formulaTitle: 'Unless + S + V (접속사 유일!) vs Without / Except for / Despite (전치사)',
+      threeSecRule: '뒤에 주어(inspectors) + 동사(sign) → 유일한 접속사 Unless 2초 컷!',
+      csatTrapNote: '부정 주절(cannot open) + 조건 접속사 Unless는 짝꿍입니다.',
+      translation: '모든 안전 검사관이 최종 허가 양식에 서명하지 않는 한, 리노베이션된 공장동은 생산을 개시할 수 없습니다.',
+    },
+    {
+      id: 'm7-p5-3',
+      part: 'part5',
+      category: '비즈니스 콜로케이션 어휘',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        'To _______ employee feedback before finalizing the new dress code, HR distributed an anonymous five-minute survey.',
+      cluePhrases: ['To', 'employee feedback'],
+      choices: [
+        { key: 'A', text: 'solicit', explanation: '정답! [solicit + feedback / input / opinions] = 피드백을 구하다(수렴하다)!' },
+        { key: 'B', text: 'comply', explanation: '자동사(comply with).' },
+        { key: 'C', text: 'participate', explanation: '자동사(participate in).' },
+        { key: 'D', text: 'proceed', explanation: '자동사(proceed to).', isTrap: true },
+      ],
+      answer: 'A',
+      formulaTitle: 'solicit + feedback / input (타동사 유일!)',
+      threeSecRule: '목적어(employee feedback) 바로 뒤 → 자동사 3개 탈락 → solicit 2초 컷!',
+      csatTrapNote: 'solicit feedback은 990 필수 동사입니다.',
+      translation: '새 복장 규정을 확정하기 전에 직원 의견을 수렴하기 위해 인사부는 익명의 5분 설문조사를 배포했습니다.',
+    },
+    {
+      id: 'm7-p5-4',
+      part: 'part5',
+      category: '수량형용사·대명사',
+      difficulty: '중급',
+      targetSeconds: 15,
+      sentence:
+        'Neither the project lead nor the external graphic designers _______ informed about the client’s last-minute color change.',
+      cluePhrases: ['Neither the project lead nor the external graphic designers', 'informed'],
+      choices: [
+        { key: 'A', text: 'were', explanation: '정답! [Neither A nor B]는 B(designers, 복수!)에 수일치 → 복수 수동 were informed!' },
+        { key: 'B', text: 'was', explanation: '단수 동사(lead가 아니라 designers에 수일치)!', isTrap: true },
+        { key: 'C', text: 'is', explanation: '단수 현재.' },
+        { key: 'D', text: 'has been', explanation: '단수 현재완료.' },
+      ],
+      answer: 'A',
+      formulaTitle: 'Neither A nor B → B(복수 designers)에 수일치!',
+      threeSecRule: 'nor 뒤가 designers(복수)! 보기 중 복수 동사는 were 하나뿐 → 2초 컷!',
+      csatTrapNote: '보기 중 복수가 1개, 단수가 3개면 수일치 문제입니다.',
+      translation: '프로젝트 리더와 외부 그래픽 디자이너들 모두 고객의 막판 색상 변경에 대해 통보받지 못했습니다.',
+    },
+    {
+      id: 'm7-p5-5',
+      part: 'part5',
+      category: '접속부사 vs 접속사 함정',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        'The regional sales conference was originally set for Boston; _______, severe hotel shortages forced organizers to relocate the event to Providence.',
+      cluePhrases: [';', ', severe hotel shortages forced'],
+      choices: [
+        { key: 'A', text: 'however', explanation: '정답! 보스턴 예정 ↔ 호텔 부족으로 프로비던스 이전(역접) + `; ___ ,` 접속부사 자리!' },
+        { key: 'B', text: 'although', explanation: '접속사(세미콜론+콤마 불가)!', isTrap: true },
+        { key: 'C', text: 'because', explanation: '접속사.' },
+        { key: 'D', text: 'despite', explanation: '전치사.' },
+      ],
+      answer: 'A',
+      formulaTitle: '원래 계획 ; [however] , 사정으로 변경',
+      threeSecRule: '구두점 [; ___ ,] 확인 → 보기 중 유일한 접속부사 however 2초 컷!',
+      csatTrapNote: '접속부사 1개 + 접속사/전치사 3개면 구두점만으로 2초 컷!',
+      translation: '지역 영업 컨퍼런스는 원래 보스턴으로 예정되었으나, 심각한 호텔 부족으로 주최측이 프로비던스로 장소를 옮겼습니다.',
+    },
+    {
+      id: 'm7-p5-6',
+      part: 'part5',
+      category: '관계사·명사절',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        '_______ submits the winning eco-packaging concept will receive a $10,000 research grant and a six-month mentorship.',
+      cluePhrases: ['submits the winning eco-packaging concept', 'will receive'],
+      choices: [
+        { key: 'A', text: 'Whoever', explanation: '정답! [Whoever + 단수동사(submits) ... + will receive] = 우승 콘셉트를 제출하는 사람은 누구든지!' },
+        { key: 'B', text: 'Whomever', explanation: '목적격(뒤에 주어 없이 바로 동사 submits이므로 주격 Whoever 필수)!', isTrap: true },
+        { key: 'C', text: 'Who', explanation: '선행사 없는 복합관계사 주어절 불가.' },
+        { key: 'D', text: 'Whose', explanation: '소유격(뒤에 명사 필요).' },
+      ],
+      answer: 'A',
+      formulaTitle: 'Whoever + 단수동사 ... + 본동사 (~하는 사람은 누구든지)',
+      threeSecRule: '문두 주어절 + 바로 뒤 동사(submits) → 주격 Whoever 2초 컷!',
+      csatTrapNote: 'Whoever vs Whomever는 뒤에 주어가 빠져 있으면 무조건 Whoever!',
+      translation: '우승하는 친환경 패키징 콘셉트를 제출하는 사람은 누구든지 $10,000 연구 지원금과 6개월 멘토링을 받게 됩니다.',
+    },
+  ],
+  part6: [
+    {
+      id: 'm7-p6-1',
+      part: 'part6',
+      docType: 'Notice',
+      title: '사내 신규 무료 통근 셔틀 앱 도입 안내',
+      headerMeta: ['COMMUTER SERVICES BULLETIN — MERIDIAN TECH PARK', 'Effective: September 1'],
+      body: `Beginning September 1, Meridian Tech Park is introducing the ShuttleTrack mobile app to give commuters live GPS arrival estimates for all four campus shuttle routes. Riders will also receive instant push alerts whenever traffic delays cause a route to run more than five minutes [131] schedule.
+
+[132]. Simply open the app and tap "Reserve Seat" up to thirty minutes before departure to guarantee a spot during peak rush hours.
+
+Please note that traditional printed shuttle timetables will be phased out after September 15 as part of our paperless campus initiative. Commuters who do not own a smartphone may still view live departure boards [133] at every shuttle shelter. Direct any app feedback [134] commuters@meridiantechpark.com.`,
+      translation: `9월 1일부터 메리디안 테크 파크는 4개 캠퍼스 셔틀 노선 전체의 실시간 GPS 도착 예정 시간을 제공하는 ShuttleTrack 모바일 앱을 도입합니다. 교통 체증으로 노선이 예정보다 5분 이상 지연될 때마다 탑승객에게 즉시 푸시 알림도 전송됩니다.
+[132] (또한 출퇴근 피크 시간대 혼잡을 줄이기 위해 새 앱에는 선택적 좌석 예약 기능도 포함되어 있습니다.) 출발 최대 30분 전까지 앱을 열어 "좌석 예약"을 누르기만 하면 피크 시간대 자리를 확보할 수 있습니다.
+종이 없는 캠퍼스 캠페인의 일환으로 9월 15일 이후 기존 인쇄 셔틀 시간표는 단계적으로 폐지됩니다. 스마트폰이 없는 통근객도 모든 셔틀 정류장에 설치된 실시간 출발 전광판을 계속 확인하실 수 있습니다. 앱 관련 의견은 commuters@meridiantechpark.com으로 보내주십시오.`,
+      questions: [
+        {
+          id: 'm7-p6-131',
+          blankNumber: 131,
+          category: '고정 전치사 표현',
+          targetSeconds: 12,
+          cluePhrases: ['traffic delays cause a route to run more than five minutes', 'schedule'],
+          choices: [
+            { key: 'A', text: 'behind', explanation: '정답! [run behind schedule] = 예정보다 지연되다! (ahead of schedule 예정보다 앞서 / on schedule 정시에).' },
+            { key: 'B', text: 'ahead', explanation: 'ahead of schedule(of 누락 + 지연 문맥 반대).', isTrap: true },
+            { key: 'C', text: 'inside', explanation: 'inside schedule 비문.' },
+            { key: 'D', text: 'among', explanation: 'among schedule 비문.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'behind schedule(지연) / on schedule(정시) / ahead of schedule(조기)',
+          threeSecRule: 'traffic delays + five minutes ___ schedule → behind schedule 2초 컷!',
+          csatTrapNote: 'schedule 앞 3대 전치사(on / behind / ahead of)를 세트로 암기하세요.',
+        },
+        {
+          id: 'm7-p6-132',
+          blankNumber: 132,
+          category: '문장 삽입',
+          isSentenceInsertion: true,
+          targetSeconds: 25,
+          cluePhrases: ['tap "Reserve Seat" up to thirty minutes before departure'],
+          choices: [
+            {
+              key: 'A',
+              text: 'To ease crowding during morning and evening rush hours, the app also introduces an optional seat-reservation feature.',
+              explanation: '정답! 바로 뒷문장의 "Reserve Seat(좌석 예약)" 버튼 사용법을 자연스럽게 소개하는 주제문입니다!',
+            },
+            {
+              key: 'B',
+              text: 'All four campus shuttle routes will be discontinued on September 1.',
+              explanation: '셔틀 앱 도입 공지와 정면 모순!',
+              isTrap: true,
+            },
+            {
+              key: 'C',
+              text: 'The campus gym will offer free yoga classes every Thursday.',
+              explanation: '요가 강습은 셔틀과 무관.',
+            },
+            {
+              key: 'D',
+              text: 'Visitors must pay $12 per day for underground parking.',
+              explanation: '주차 요금은 무관.',
+            },
+          ],
+          answer: 'A',
+          formulaTitle: '뒷문장 단서("Reserve Seat") ↔ 빈칸(seat-reservation feature, A)!',
+          threeSecRule: '뒷문장 "Reserve Seat" → seat-reservation feature(A) 5초 컷!',
+          csatTrapNote: '뒷문장 키워드를 그대로 예고하는 주제문이 문단 첫 문장 삽입의 정석입니다.',
+        },
+        {
+          id: 'm7-p6-133',
+          blankNumber: 133,
+          category: '과거분사 후치수식',
+          targetSeconds: 12,
+          cluePhrases: ['live departure boards', 'at every shuttle shelter'],
+          choices: [
+            { key: 'A', text: 'installed', explanation: '정답! [departure boards (which are) installed at every shelter] = 모든 정류장에 설치된 전광판!' },
+            { key: 'B', text: 'installing', explanation: '전광판이 설치하는 주체가 아님(목적어 없음)!', isTrap: true },
+            { key: 'C', text: 'install', explanation: '동사원형 불가.' },
+            { key: 'D', text: 'installation', explanation: '명사.' },
+          ],
+          answer: 'A',
+          formulaTitle: '사물 명사(boards) + [installed / located / posted] + 전치사구(at)',
+          threeSecRule: '명사(boards) 뒤 + 전치사(at) → 수동 과거분사 installed 2초 컷!',
+          csatTrapNote: '명사 뒤 빈칸 + 전치사구는 99% 과거분사 후치수식입니다.',
+        },
+        {
+          id: 'm7-p6-134',
+          blankNumber: 134,
+          category: '동사+전치사 짝꿍',
+          targetSeconds: 10,
+          cluePhrases: ['Direct any app feedback', 'commuters@meridiantechpark.com'],
+          choices: [
+            { key: 'A', text: 'to', explanation: '정답! [Direct A to B] = A(피드백/문의)를 B(이메일/담당자)로 보내다!' },
+            { key: 'B', text: 'with', explanation: '전치사 불일치.' },
+            { key: 'C', text: 'from', explanation: '반대 방향.', isTrap: true },
+            { key: 'D', text: 'by', explanation: '전치사 불일치.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'Direct + questions/feedback + [to] + 담당자/이메일',
+          threeSecRule: 'Direct ~ feedback ___ email → to 1초 컷!',
+          csatTrapNote: '이메일 마무리 고정 공식입니다.',
+        },
+      ],
+    },
+  ],
+  part7: [
+    {
+      id: 'm7-p7-single',
+      part: 'part7',
+      setType: '단일 지문',
+      topic: '신규 도심 실내 식물원 개관 안내 기사',
+      docs: [
+        {
+          label: '지문 1: Local Feature Article',
+          docType: 'Article',
+          title: 'Glasshouse Botanical Conservatory Opens in Converted Rail Depot',
+          headerMeta: ['By Elena Morales — Civic Arts Weekly | November 4'],
+          paragraphs: [
+            'After three years of architectural restoration, the historic 1920s Union Rail Depot will reopen this Saturday, November 8, as the Glasshouse Botanical Conservatory. Rather than demolishing the landmark brick terminal, city planners preserved its vaulted iron roof and fitted it with solar-filtering glass panels to house more than 1,400 subtropical plant species.',
+            'Admission is $16 for adults and $10 for seniors and students, though neighborhood residents living in ZIP codes 98104 and 98109 enjoy free entry every first Thursday of the month with proof of address. Inside, visitors will find elevated canopy walkways, a rare-orchid pavilion, and a rooftop tea room overlooking the harbor.',
+            'Conservatory Director Paulina Nowak noted that the venue will also offer weekend horticulture workshops and is available for private evening wedding and corporate reception rentals starting in January.',
+          ],
+          translation: `3년간의 건축 복원 끝에 역사적인 1920년대 유니온 철도역이 이번 토요일인 11월 8일 글래스하우스 식물원 온실로 재개관합니다. 시 계획가들은 랜드마크 벽돌 터미널을 철거하는 대신 아치형 철제 지붕을 보존하고 태양광 필터링 유리 패널을 설치해 1,400종 이상의 아열대 식물을 수용하도록 했습니다.
+입장료는 성인 $16, 경로 및 학생 $10이지만, 우편번호 98104 및 98109 지역 주민은 주소 증빙을 제시하면 매월 첫째 주 목요일 무료로 입장할 수 있습니다. 내부에는 고가 캐노피 산책로, 희귀 난초관, 항구가 내려다보이는 옥상 찻집이 마련되어 있습니다.
+폴리나 노왁 원장은 주말 원예 워크숍도 운영할 예정이며 1월부터는 저녁 시간대 프라이빗 결혼식 및 기업 리셉션 대관도 가능하다고 밝혔습니다.`,
+        },
+      ],
+      questions: [
+        {
+          id: 'm7-p7-s1',
+          number: 147,
+          category: '세부 사실 파악',
+          targetSeconds: 40,
+          prompt: 'What is unique about the Glasshouse Botanical Conservatory building?',
+          evidenceSnippets: [
+            'historic 1920s Union Rail Depot will reopen',
+            'Rather than demolishing the landmark brick terminal, city planners preserved its vaulted iron roof',
+          ],
+          paraphrases: [
+            {
+              passageText: 'historic 1920s Union Rail Depot ... preserved its vaulted iron roof',
+              choiceText: 'It was created by renovating a historic train station.',
+              note: 'converted rail depot / preserved landmark brick terminal → renovating a historic train station',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'It was created by renovating a historic train station.', explanation: '정답! 1920년대 철도역(Union Rail Depot)을 철거하지 않고 복원·개조함.' },
+            { key: 'B', text: 'It is the largest outdoor park in the city.', explanation: '실내 유리 온실(indoor conservatory).', isTrap: true },
+            { key: 'C', text: 'It was constructed entirely out of recycled wood.', explanation: '벽돌, 철제 지붕, 유리 패널.' },
+            { key: 'D', text: 'It is open exclusively to neighborhood residents.', explanation: '일반 대중 모두 입장 가능($16).' },
+          ],
+          answer: 'A',
+          formulaTitle: 'Rail Depot = train station / restoration = renovating',
+          threeSecRule: '제목 "Converted Rail Depot" + 1문단 → renovating a historic train station(A)!',
+          csatTrapNote: 'depot(역/창고) = station!',
+        },
+        {
+          id: 'm7-p7-s2',
+          number: 148,
+          category: '조건부 무료 혜택',
+          targetSeconds: 40,
+          prompt: 'Who can visit the conservatory free of charge on the first Thursday of the month?',
+          evidenceSnippets: [
+            'neighborhood residents living in ZIP codes 98104 and 98109 enjoy free entry every first Thursday of the month with proof of address.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'residents living in ZIP codes 98104 and 98109 ... with proof of address',
+              choiceText: 'Local residents from specific neighborhoods who show address verification',
+              note: 'ZIP codes 98104 and 98109 → specific neighborhoods / proof of address → address verification',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'All students and seniors', explanation: '학생·경로는 $10 할인 입장.', isTrap: true },
+            { key: 'B', text: 'Local residents from specific neighborhoods who show address verification', explanation: '정답! 우편번호 98104·98109 주민이 주소 증빙 제시 시 무료.' },
+            { key: 'C', text: 'Visitors who book a rooftop tea table', explanation: '언급 없음.' },
+            { key: 'D', text: 'Participants in weekend horticulture workshops', explanation: '언급 없음.' },
+          ],
+          answer: 'B',
+          formulaTitle: 'ZIP codes 98104 and 98109 → specific neighborhoods / proof → verification',
+          threeSecRule: 'first Thursday 스캔 → ZIP codes 98104 and 98109 + proof of address → B!',
+          csatTrapNote: '구체적 우편번호를 보기에서 specific neighborhoods로 추상화하는 패러프레이징!',
+        },
+        {
+          id: 'm7-p7-s3',
+          number: 149,
+          category: '향후 서비스 파악',
+          targetSeconds: 35,
+          prompt: 'What will become available at the conservatory starting in January?',
+          evidenceSnippets: [
+            'is available for private evening wedding and corporate reception rentals starting in January.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'private evening wedding and corporate reception rentals',
+              choiceText: 'Booking the venue for private evening events',
+              note: 'wedding and corporate reception rentals → private evening events',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'Booking the venue for private evening events', explanation: '정답! 1월부터 저녁 시간대 프라이빗 결혼식·기업 리셉션 대관 가능.' },
+            { key: 'B', text: 'A new rare-orchid pavilion', explanation: '개관 시 이미 내부에 마련됨.', isTrap: true },
+            { key: 'C', text: 'Free daily train rides from Union Depot', explanation: '열차 운행 언급 없음.' },
+            { key: 'D', text: 'Reduced $10 adult admission tickets', explanation: '언급 없음.' },
+          ],
+          answer: 'A',
+          formulaTitle: '날짜 앵커(January) → 마지막 문장 5초 스캔!',
+          threeSecRule: 'January 스캔 → private evening wedding and corporate reception rentals → A!',
+          csatTrapNote: 'wedding and corporate reception → private events 상위어 치환!',
+        },
+      ],
+    },
+    {
+      id: 'm7-p7-double',
+      part: 'part7',
+      setType: '이중 지문',
+      topic: '웹 호스팅 장애 보상 공지 + 고객사 업그레이드 문의 이메일 (연계 문제)',
+      docs: [
+        {
+          label: '지문 1: Service Tiers',
+          docType: 'Hosting Brochure',
+          title: 'CloudPeak Hosting — Managed Web Plans',
+          headerMeta: ['All Plans Include Free SSL Certificates & Daily Automated Backups'],
+          paragraphs: [
+            '• Standard Managed ($95/month): 100 GB SSD | Up to 100,000 monthly visits | Business-hours support.',
+            '• Business Managed ($190/month): 300 GB SSD | Up to 500,000 monthly visits | 24/7 phone & live chat support | Staging environment.',
+            '• Dedicated Cluster ($420/month): 1 TB SSD | Unlimited visits | 24/7 support + dedicated DevOps engineer.',
+            'Migration Guarantee: Clients upgrading from Standard to Business receive free zero-downtime migration performed by our engineers.',
+          ],
+          translation: `모든 플랜에 무료 SSL 인증서 및 매일 자동 백업 포함
+• 스탠다드 매니지드 ($95/월): 100GB SSD | 월 최대 10만 방문 | 영업시간 지원.
+• 비즈니스 매니지드 ($190/월): 300GB SSD | 월 최대 50만 방문 | 24시간 전화·실시간 채팅 지원 | 스테이징 환경.
+• 전용 클러스터 ($420/월): 1TB SSD | 무제한 방문 | 24시간 지원 + 전담 DevOps 엔지니어.
+이전 보장: 스탠다드에서 비즈니스로 업그레이드하는 고객은 엔지니어가 수행하는 무료 무중단 이전을 제공받습니다.`,
+        },
+        {
+          label: '지문 2: E-mail',
+          docType: 'E-mail',
+          title: 'Upgrade Request — Account #CP-819',
+          headerMeta: [
+            'From: Noah Tan, E-Commerce Manager <ntan@luminaoutdoor.com>',
+            'To: Account Team <accounts@cloudpeak.net>',
+            'Date: October 12',
+            'Subject: Preparing for November Holiday Traffic Surge',
+          ],
+          paragraphs: [
+            'Hello CloudPeak Team,',
+            'Lumina Outdoor Gear has been on the Standard Managed plan for two years. Ahead of our Black Friday sale in November, our marketing team forecasts roughly 320,000 monthly site visits—well above our current plan’s traffic cap.',
+            'We would like to upgrade to the Business Managed plan before November 1 so we also gain a staging environment to test new checkout pages safely. Could you confirm when your engineers can schedule the complimentary migration without taking our storefront offline?',
+            'Thank you, Noah Tan',
+          ],
+          translation: `클라우드피크 팀께,
+루미나 아웃도어 기어는 2년간 스탠다드 매니지드 플랜을 이용해 왔습니다. 11월 블랙프라이데이 세일을 앞두고 마케팅팀이 월 약 32만 방문을 예상하고 있어 현재 플랜의 트래픽 한도를 훨씬 넘습니다.
+새 결제 페이지를 안전하게 테스트할 스테이징 환경도 확보할 수 있도록 11월 1일 전에 비즈니스 매니지드 플랜으로 업그레이드하고 싶습니다. 저희 쇼핑몰을 오프라인으로 내리지 않고 엔지니어분들이 무료 이전을 언제 진행할 수 있는지 확인해 주시겠습니까?
+노아 탄 드림`,
+        },
+      ],
+      questions: [
+        {
+          id: 'm7-p7-d1',
+          number: 176,
+          category: '이중 지문 연계 (월 비용 차액 계산)',
+          isCrossReference: true,
+          targetSeconds: 50,
+          prompt: 'How much more per month will Lumina Outdoor Gear pay after upgrading to the Business Managed plan?',
+          evidenceSnippets: [
+            'Standard Managed ($95/month)',
+            'Business Managed ($190/month)',
+            'on the Standard Managed plan for two years.',
+            'upgrade to the Business Managed plan',
+          ],
+          paraphrases: [
+            {
+              passageText: '$190 (Business) - $95 (Standard) = $95 more per month',
+              choiceText: '$95',
+              note: '질문이 "얼마나 더(How much more)"이므로 $190 - $95 = $95!',
+            },
+          ],
+          choices: [
+            { key: 'A', text: '$95', explanation: '정답! 비즈니스($190) - 스탠다드($95) = 월 $95 추가!' },
+            { key: 'B', text: '$190', explanation: '업그레이드 후 총 월 요금이지 차액(How much more)이 아님!', isTrap: true },
+            { key: 'C', text: '$230', explanation: 'Dedicated - Business 차액.' },
+            { key: 'D', text: '$325', explanation: 'Dedicated - Standard 차액.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'How much MORE = 신 요금($190) - 구 요금($95) = $95!',
+          threeSecRule: '$190 - $95 = $95(A)! B($190)는 총액 함정!',
+          csatTrapNote: '"How much more"가 들어가면 반드시 뺄셈(차액)을 해야 합니다!',
+        },
+        {
+          id: 'm7-p7-d2',
+          number: 177,
+          category: '이중 지문 연계 (새 플랜 혜택)',
+          isCrossReference: true,
+          targetSeconds: 45,
+          prompt: 'Which new benefit will Lumina Outdoor Gear receive on the Business Managed plan that it did NOT have before?',
+          evidenceSnippets: [
+            'Standard Managed ($95/month): 100 GB SSD | Up to 100,000 monthly visits | Business-hours support.',
+            'Business Managed ($190/month): 300 GB SSD | Up to 500,000 monthly visits | 24/7 phone & live chat support | Staging environment.',
+          ],
+          paraphrases: [
+            {
+              passageText: '24/7 phone & live chat support',
+              choiceText: 'Round-the-clock customer support',
+              note: '24/7 = round-the-clock (Standard는 영업시간 지원만!)',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'Free SSL certificates', explanation: '모든 플랜 기본 포함(이미 있었음)!', isTrap: true },
+            { key: 'B', text: 'Daily automated backups', explanation: '모든 플랜 기본 포함(이미 있었음)!', isTrap: true },
+            { key: 'C', text: 'Round-the-clock customer support', explanation: '정답! Standard는 영업시간 지원만, Business는 24/7(= round-the-clock) 지원!' },
+            { key: 'D', text: 'A dedicated DevOps engineer', explanation: 'Dedicated Cluster 전용.' },
+          ],
+          answer: 'C',
+          formulaTitle: '24/7 = round-the-clock / all plans include 항목은 "새 혜택" 아님!',
+          threeSecRule: '헤더(SSL·백업은 전 플랜 기본) 소거 → Business 신규 혜택 24/7 support = Round-the-clock(C)!',
+          csatTrapNote: '24/7 → round-the-clock은 토익 최빈출 패러프레이징입니다.',
+        },
+        {
+          id: 'm7-p7-d3',
+          number: 178,
+          category: '세부 이유 파악',
+          targetSeconds: 40,
+          prompt: 'Why does Mr. Tan want a staging environment?',
+          evidenceSnippets: [
+            'gain a staging environment to test new checkout pages safely.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'test new checkout pages safely',
+              choiceText: 'To trial updated payment screens without affecting live customers',
+              note: 'test new checkout pages → trial updated payment screens',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'To trial updated payment screens without affecting live customers', explanation: '정답! 새 결제 페이지(checkout pages)를 안전하게 테스트하기 위해.' },
+            { key: 'B', text: 'To store 1 TB of archived product photos', explanation: '언급 없음.' },
+            { key: 'C', text: 'To host an unlimited number of monthly visits', explanation: '50만 방문 한도.' },
+            { key: 'D', text: 'To train a dedicated DevOps engineer', explanation: '언급 없음.', isTrap: true },
+          ],
+          answer: 'A',
+          formulaTitle: 'test new checkout pages = trial updated payment screens',
+          threeSecRule: '지문 2 "staging environment to test new checkout pages safely" → A!',
+          csatTrapNote: 'checkout page = payment screen!',
+        },
+        {
+          id: 'm7-p7-d4',
+          number: 179,
+          category: '이중 지문 연계 (이전 보장)',
+          isCrossReference: true,
+          targetSeconds: 40,
+          prompt: 'What is true about Lumina Outdoor Gear’s migration to the Business Managed plan?',
+          evidenceSnippets: [
+            'Clients upgrading from Standard to Business receive free zero-downtime migration performed by our engineers.',
+            'schedule the complimentary migration without taking our storefront offline',
+          ],
+          paraphrases: [
+            {
+              passageText: 'free zero-downtime migration performed by our engineers',
+              choiceText: 'CloudPeak engineers will complete it at no cost and without interrupting the website.',
+              note: 'zero-downtime = without interrupting the website / free = at no cost',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'CloudPeak engineers will complete it at no cost and without interrupting the website.', explanation: '정답! Standard → Business 업그레이드 시 엔지니어가 무료 무중단 이전 제공.' },
+            { key: 'B', text: 'The storefront must go offline for 24 hours.', explanation: '무중단(zero-downtime) 보장!', isTrap: true },
+            { key: 'C', text: 'Lumina Outdoor’s IT staff must handle the transfer themselves.', explanation: 'CloudPeak 엔지니어 수행.' },
+            { key: 'D', text: 'It cannot be completed before December.', explanation: '11월 1일 전 희망.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'zero-downtime = without interrupting the website',
+          threeSecRule: '지문 1 하단 Migration Guarantee "free zero-downtime migration" → A!',
+          csatTrapNote: 'downtime(중단) → zero-downtime(무중단)!',
+        },
+      ],
+    },
+  ],
+};

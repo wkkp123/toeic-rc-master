@@ -1,0 +1,520 @@
+import { MockTestConfig } from './mockTestData';
+
+export const MOCK_TEST_SET_6: MockTestConfig = {
+  id: 'mock-rc-mini-6',
+  title: '실전 RC 모의고사 6회 (압축 풀세트)',
+  subtitle: 'Part 5 (6문항) + Part 6 (4문항) + Part 7 단일·이중 (7문항) = 총 17문항 · 제한시간 14분',
+  totalMinutes: 14,
+  part5: [
+    {
+      id: 'm6-p5-1',
+      part: 'part5',
+      category: '품사 자리 3초 컷',
+      difficulty: '기본',
+      targetSeconds: 10,
+      sentence:
+        'All regional warehouse managers must report inventory discrepancies _______ to the central audit desk.',
+      cluePhrases: ['report inventory discrepancies', 'to the central audit desk'],
+      choices: [
+        { key: 'A', text: 'immediate', explanation: '형용사.' },
+        { key: 'B', text: 'immediately', explanation: '정답! 완전한 3형식 절(report + discrepancies) 수식은 부사 immediately!' },
+        { key: 'C', text: 'immediacy', explanation: '명사.' },
+        { key: 'D', text: 'immediates', explanation: '없는 형태.' },
+      ],
+      answer: 'B',
+      formulaTitle: 'S + V + O + [부사] + to',
+      threeSecRule: 'report discrepancies 뒤 부사 자리 → immediately 2초 컷!',
+      csatTrapNote: '품사 4지선다는 해석 금지, 구조만 보고 2초 컷!',
+      translation: '모든 지역 창고 관리자는 재고 불일치를 중앙 감사 데스크에 즉시 보고해야 합니다.',
+    },
+    {
+      id: 'm6-p5-2',
+      part: 'part5',
+      category: '전치사 vs 접속사',
+      difficulty: '중급',
+      targetSeconds: 15,
+      sentence:
+        '_______ the municipal bridge undergoes structural reinforcement this weekend, commuter ferries will operate every ten minutes.',
+      cluePhrases: ['the municipal bridge undergoes structural reinforcement this weekend,'],
+      choices: [
+        { key: 'A', text: 'While', explanation: '정답! 뒤에 주어(bridge) + 동사(undergoes) → 시간 접속사 While!' },
+        { key: 'B', text: 'During', explanation: '전치사(절 불가)!', isTrap: true },
+        { key: 'C', text: 'Throughout', explanation: '전치사.' },
+        { key: 'D', text: 'Within', explanation: '전치사.' },
+      ],
+      answer: 'A',
+      formulaTitle: 'While + S + V vs During / Throughout + 명사',
+      threeSecRule: '빈칸 뒤 주어(bridge) + 동사(undergoes) → 접속사 While 유일!',
+      csatTrapNote: 'undergo가 동사임을 1초 만에 포착하세요.',
+      translation: '이번 주말 시립 교량이 구조 보강 공사를 진행하는 동안 통근 페리가 10분마다 운행됩니다.',
+    },
+    {
+      id: 'm6-p5-3',
+      part: 'part5',
+      category: '비즈니스 콜로케이션 어휘',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        'Customers who purchase a two-year service contract will have the $75 initial installation fee _______ automatically.',
+      cluePhrases: ['the $75 initial installation fee', 'automatically'],
+      choices: [
+        { key: 'A', text: 'waived', explanation: '정답! [have + fee + waived] = 수수료를 면제받다!' },
+        { key: 'B', text: 'expired', explanation: '만료된.' },
+        { key: 'C', text: 'resigned', explanation: '사임한.' },
+        { key: 'D', text: 'departed', explanation: '출발한.', isTrap: true },
+      ],
+      answer: 'A',
+      formulaTitle: 'have + installation fee + waived (수수료 면제)',
+      threeSecRule: '$75 fee + 면제되다 → waived 2초 컷!',
+      csatTrapNote: 'waive a fee는 실전 990 필수 암기 콜로케이션입니다.',
+      translation: '2년 서비스 계약을 구매하는 고객은 $75의 초기 설치비를 자동으로 면제받게 됩니다.',
+    },
+    {
+      id: 'm6-p5-4',
+      part: 'part5',
+      category: '동사 시제·태 3초 컷',
+      difficulty: '중급',
+      targetSeconds: 15,
+      sentence:
+        'Since the company opened its first European fulfillment center in 2023, overseas order volume _______ by more than 160 percent.',
+      cluePhrases: ['Since the company opened its first European fulfillment center in 2023,', 'by more than 160 percent'],
+      choices: [
+        { key: 'A', text: 'has surged', explanation: '정답! [Since + 과거(2023)] → 현재완료 + 자동사 surge(급증하다, 수동 불가) → has surged!' },
+        { key: 'B', text: 'has been surged', explanation: 'surge는 자동사라 수동태 불가!', isTrap: true },
+        { key: 'C', text: 'will surge', explanation: 'Since + 과거와 미래 불일치.' },
+        { key: 'D', text: 'surged', explanation: 'Since + 과거에는 현재완료 필수.' },
+      ],
+      answer: 'A',
+      formulaTitle: 'Since + 과거 → 현재완료 + 증감 자동사(surge/rise/fall) 수동 금지!',
+      threeSecRule: 'Since ~ 2023 → 현재완료! surge는 자동사 → has surged 2초 컷!',
+      csatTrapNote: '증감 자동사는 절대 be p.p.로 쓰지 않습니다.',
+      translation: '2023년 첫 유럽 물류센터를 연 이래 회사의 해외 주문량이 160% 이상 급증했습니다.',
+    },
+    {
+      id: 'm6-p5-5',
+      part: 'part5',
+      category: '자동사 vs 타동사 함정',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        'All laboratory technicians must strictly _______ to the updated chemical disposal guidelines.',
+      cluePhrases: ['must strictly', 'to the updated chemical disposal guidelines'],
+      choices: [
+        { key: 'A', text: 'adhere', explanation: '정답! [adhere to + 지침/규정] = ~을 준수하다! 전치사 to와 유일한 짝꿍!' },
+        { key: 'B', text: 'comply', explanation: 'comply with (전치사 with 필수, to 불가)!', isTrap: true },
+        { key: 'C', text: 'follow', explanation: '타동사(to 불가).' },
+        { key: 'D', text: 'obey', explanation: '타동사(to 불가).' },
+      ],
+      answer: 'A',
+      formulaTitle: 'adhere to / comply with / abide by / follow + 규정',
+      threeSecRule: '빈칸 바로 뒤 전치사 to! comply는 with, follow/obey는 타동사 → adhere to 2초 컷!',
+      csatTrapNote: '4개 모두 뜻이 "준수하다"이지만 뒤에 붙는 전치사(to)만으로 2초 만에 갈립니다.',
+      translation: '모든 연구실 기술자는 개정된 화학물질 폐기 지침을 엄격히 준수해야 합니다.',
+    },
+    {
+      id: 'm6-p5-6',
+      part: 'part5',
+      category: '가정법 도치 (990 킬러)',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        '_______ you need to modify your hotel reservation after May 10, please contact the conference housing bureau directly.',
+      cluePhrases: ['you need to modify your hotel reservation', 'please contact'],
+      choices: [
+        { key: 'A', text: 'Should', explanation: '정답! [Should + you + 동사원형(need), please ~] = 혹시 ~하실 필요가 있다면!' },
+        { key: 'B', text: 'Had', explanation: '뒤에 동사원형(need)이므로 Had + p.p. 불가!', isTrap: true },
+        { key: 'C', text: 'Were', explanation: '동사원형(need) 불가.' },
+        { key: 'D', text: 'Did', explanation: '조건절 도치 불가.' },
+      ],
+      answer: 'A',
+      formulaTitle: 'Should + S + 동사원형, please ~',
+      threeSecRule: '문두 빈칸 + you + need(원형) + 명령문 → Should 2초 컷!',
+      csatTrapNote: 'Should 도치는 모의고사에서 무조건 2초 만에 챙겨야 하는 공식입니다.',
+      translation: '5월 10일 이후 호텔 예약을 변경해야 하실 경우 컨퍼런스 숙박국으로 직접 연락해 주십시오.',
+    },
+  ],
+  part6: [
+    {
+      id: 'm6-p6-1',
+      part: 'part6',
+      docType: 'E-mail',
+      title: '신규 전자책 플랫폼 도서관 도입 안내',
+      headerMeta: [
+        'To: All Library Cardholders',
+        'From: Oakridge Public Library',
+        'Date: April 2',
+        'Subject: Introducing LibbyPlus Digital Books & Audiobooks',
+      ],
+      body: `Dear Patron,
+
+Starting April 15, Oakridge Public Library is upgrading its digital lending service to LibbyPlus, giving cardholders instant access to over 85,000 e-books, audiobooks, and digital magazines. Patrons may borrow up to ten titles at a time for a [131] of three weeks.
+
+[132]. Because digital items are returned automatically on their due date, borrowers will never incur overdue late fees.
+
+To get started, download the free LibbyPlus app on your smartphone or tablet and sign in using your 14-digit library card number. If you need assistance setting up your device, our librarians will host free walk-in tech clinics every Tuesday afternoon [133] May 12. We hope you enjoy this [134] digital collection.`,
+      translation: `이용자 여러분께,
+4월 15일부터 오크리지 공공 도서관은 디지털 대출 서비스를 LibbyPlus로 업그레이드하여, 회원증 소지자에게 85,000권 이상의 전자책, 오디오북, 디지털 잡지에 대한 즉각적인 이용 권한을 제공합니다. 이용자는 한 번에 최대 10권을 3주 동안 대출할 수 있습니다.
+[132] (원하시는 책이 현재 대출 중이라면 앱에서 간편하게 예약 대기열에 등록하실 수 있습니다.) 디지털 자료는 반납일에 자동으로 반납되므로 연체료가 절대 발생하지 않습니다.
+시작하려면 스마트폰이나 태블릿에 무료 LibbyPlus 앱을 다운로드하고 14자리 도서관 회원증 번호로 로그인하십시오. 기기 설정에 도움이 필요하시면 5월 12일까지 매주 화요일 오후 사서들이 무료 현장 기술 클리닉을 운영합니다. 확장된 디지털 컬렉션을 즐기시길 바랍니다.`,
+      questions: [
+        {
+          id: 'm6-p6-131',
+          blankNumber: 131,
+          category: '명사 콜로케이션',
+          targetSeconds: 12,
+          cluePhrases: ['for a', 'of three weeks'],
+          choices: [
+            { key: 'A', text: 'period', explanation: '정답! [for a period of three weeks] = 3주간의 기간 동안!' },
+            { key: 'B', text: 'refund', explanation: '환불.' },
+            { key: 'C', text: 'receipt', explanation: '영수증.' },
+            { key: 'D', text: 'margin', explanation: '여백.', isTrap: true },
+          ],
+          answer: 'A',
+          formulaTitle: 'for a period of + 시간 기간 (3주 동안)',
+          threeSecRule: 'for a ___ of three weeks → period 2초 컷!',
+          csatTrapNote: 'for a period of ~는 계약·대출 기간 문장의 고정 표현입니다.',
+        },
+        {
+          id: 'm6-p6-132',
+          blankNumber: 132,
+          category: '문장 삽입',
+          isSentenceInsertion: true,
+          targetSeconds: 25,
+          cluePhrases: ['borrow up to ten titles at a time', 'digital items are returned automatically'],
+          choices: [
+            {
+              key: 'A',
+              text: 'If a title you want is currently checked out, you can easily place a hold on it inside the app.',
+              explanation: '정답! 앞 문장의 전자책 대출 한도에 이어 대출 중인 책 예약(hold) 방법을 자연스럽게 설명합니다.',
+            },
+            {
+              key: 'B',
+              text: 'The library parking lot will be closed for repaving on Sunday.',
+              explanation: '주차장 포장은 전자책 앱과 무관.',
+            },
+            {
+              key: 'C',
+              text: 'Patrons must pay $5 per e-book borrowed through LibbyPlus.',
+              explanation: '공공 도서관 무료 대출과 모순!',
+              isTrap: true,
+            },
+            {
+              key: 'D',
+              text: 'Printed newspapers are archived in the basement reading room.',
+              explanation: '종이 신문은 디지털 대출 흐름과 무관.',
+            },
+          ],
+          answer: 'A',
+          formulaTitle: '도서관 대출(borrow titles) → 대출 중이면 예약(place a hold, A)!',
+          threeSecRule: '전자책 대출 문맥 → place a hold(A) 10초 컷!',
+          csatTrapNote: 'check out(대출하다) / place a hold(예약 걸다)는 도서관 지문 필수 표현입니다.',
+        },
+        {
+          id: 'm6-p6-133',
+          blankNumber: 133,
+          category: '시간 전치사 (지속)',
+          targetSeconds: 12,
+          cluePhrases: ['host free walk-in tech clinics every Tuesday afternoon', 'May 12'],
+          choices: [
+            { key: 'A', text: 'through', explanation: '정답! [every Tuesday afternoon through May 12] = 5월 12일까지(포함) 매주 화요일 계속 운영!' },
+            { key: 'B', text: 'within', explanation: '숫자 기간 앞.', isTrap: true },
+            { key: 'C', text: 'during', explanation: '특정 날짜(May 12) 앞 불가.' },
+            { key: 'D', text: 'between', explanation: 'between A and B.' },
+          ],
+          answer: 'A',
+          formulaTitle: '지속 운영(every Tuesday) + [through / until] + 종료 날짜',
+          threeSecRule: '매주 화요일 지속 운영 + May 12 → through 2초 컷!',
+          csatTrapNote: 'through + 날짜 = 그 날짜까지 포함해서 계속!',
+        },
+        {
+          id: 'm6-p6-134',
+          blankNumber: 134,
+          category: '분사형 형용사',
+          targetSeconds: 12,
+          cluePhrases: ['enjoy this', 'digital collection'],
+          choices: [
+            { key: 'A', text: 'expanded', explanation: '정답! "확장된(expanded) 디지털 컬렉션"!' },
+            { key: 'B', text: 'expand', explanation: '동사.' },
+            { key: 'C', text: 'expanding', explanation: '이미 업그레이드로 확장된 컬렉션 → expanded가 토익 표준!', isTrap: true },
+            { key: 'D', text: 'expansion', explanation: '명사.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'this expanded / enhanced / updated + collection / service',
+          threeSecRule: 'this ___ digital collection → expanded 2초 컷!',
+          csatTrapNote: 'expanded, updated, enhanced는 업그레이드 공지 마무리 단골 형용사입니다.',
+        },
+      ],
+    },
+  ],
+  part7: [
+    {
+      id: 'm6-p7-single',
+      part: 'part7',
+      setType: '단일 지문',
+      topic: '친환경 자전거 출퇴근 장려 프로그램 공지',
+      docs: [
+        {
+          label: '지문 1: Internal Memo',
+          docType: 'Company Memo',
+          title: 'Bike-to-Work Commuter Incentive Program',
+          headerMeta: ['TO: All Portland Office Staff | FROM: Sustainability Committee | DATE: April 18'],
+          paragraphs: [
+            'To celebrate Earth Month and reduce solo car commuting, Cascade Software is launching a Bike-to-Work Incentive Program starting May 1. Employees who cycle to the office at least ten days per month will receive a $60 monthly commuter bonus and complimentary access to our new ground-floor heated bike lockers and shower facilities.',
+            'To track eligible rides, participants simply scan their employee badge at the bike-room kiosk upon arriving each morning. In addition, local partner shop PedalPro will visit our courtyard on the first Wednesday of every month to provide free brake adjustments, tire inflation, and chain lubrication.',
+            'Employees who do not currently own a bicycle may apply for an interest-free $800 bike purchase loan repaid automatically through twelve monthly payroll deductions.',
+          ],
+          translation: `지구의 달을 기념하고 나 홀로 승용차 출근을 줄이기 위해 캐스케이드 소프트웨어는 5월 1일부터 자전거 출근 장려 프로그램을 시작합니다. 한 달에 최소 10일 이상 자전거로 출근하는 직원은 월 $60 통근 보너스와 1층 신규 난방 자전거 보관함 및 샤워 시설 무료 이용 혜택을 받습니다.
+출근 횟수를 기록하려면 참가자는 매일 아침 도착 시 자전거실 키오스크에 사원증을 스캔하기만 하면 됩니다. 또한 지역 제휴 매장 페달프로가 매월 첫째 주 수요일 안뜰을 방문해 무료 브레이크 점검, 타이어 공기압 보충, 체인 윤활 서비스를 제공합니다.
+현재 자전거가 없는 직원은 12개월 급여 자동 공제로 상환하는 무이자 $800 자전거 구매 대출을 신청할 수 있습니다.`,
+        },
+      ],
+      questions: [
+        {
+          id: 'm6-p7-s1',
+          number: 147,
+          category: '세부 조건 파악',
+          targetSeconds: 40,
+          prompt: 'How do employees qualify for the $60 monthly commuter bonus?',
+          evidenceSnippets: [
+            'Employees who cycle to the office at least ten days per month will receive a $60 monthly commuter bonus',
+          ],
+          paraphrases: [
+            {
+              passageText: 'cycle to the office at least ten days per month',
+              choiceText: 'By riding a bicycle to work a minimum of ten times a month',
+              note: 'at least ten days = a minimum of ten times',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'By riding a bicycle to work a minimum of ten times a month', explanation: '정답! 월 최소 10일(at least ten days) 이상 자전거 출근.' },
+            { key: 'B', text: 'By purchasing a bicycle from PedalPro', explanation: '구매 의무 없음.', isTrap: true },
+            { key: 'C', text: 'By carpooling with coworkers every Wednesday', explanation: '자전거 출근 장려.' },
+            { key: 'D', text: 'By volunteering for the Sustainability Committee', explanation: '언급 없음.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'at least ten days = a minimum of ten times',
+          threeSecRule: '$60 스캔 → cycle at least ten days per month → A 10초 컷!',
+          csatTrapNote: 'at least ↔ a minimum of는 Part 7 단골 치환입니다.',
+        },
+        {
+          id: 'm6-p7-s2',
+          number: 148,
+          category: '세부 서비스 확인',
+          targetSeconds: 40,
+          prompt: 'What will PedalPro offer on the first Wednesday of each month?',
+          evidenceSnippets: [
+            'PedalPro will visit our courtyard on the first Wednesday of every month to provide free brake adjustments, tire inflation, and chain lubrication.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'free brake adjustments, tire inflation, and chain lubrication',
+              choiceText: 'Complimentary basic bicycle maintenance',
+              note: 'brake adjustments + tire inflation + chain lubrication → basic bicycle maintenance',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'Discounted electric bicycles for sale', explanation: '판매 언급 없음.' },
+            { key: 'B', text: 'Complimentary basic bicycle maintenance', explanation: '정답! 무료 브레이크 점검, 공기압 보충, 체인 윤활 = 무료 기본 자전거 정비.' },
+            { key: 'C', text: 'Free bike helmets and locks', explanation: '언급 없음.', isTrap: true },
+            { key: 'D', text: 'Guided cycling safety classes', explanation: '언급 없음.' },
+          ],
+          answer: 'B',
+          formulaTitle: '구체 정비 3가지(brake, tire, chain) → 상위어(basic bicycle maintenance)!',
+          threeSecRule: '고유명사 PedalPro 스캔 → free brake/tire/chain → B 10초 컷!',
+          csatTrapNote: '구체적 열거 3개를 하나의 상위어로 묶는 Part 7 전형 패턴입니다.',
+        },
+        {
+          id: 'm6-p7-s3',
+          number: 149,
+          category: '세부 혜택 파악',
+          targetSeconds: 40,
+          prompt: 'What is indicated about the $800 bike purchase loan?',
+          evidenceSnippets: [
+            'an interest-free $800 bike purchase loan repaid automatically through twelve monthly payroll deductions.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'interest-free ... repaid through twelve monthly payroll deductions',
+              choiceText: 'It carries no interest and is paid back over one year.',
+              note: 'interest-free = carries no interest / twelve monthly = over one year',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'It carries no interest and is paid back over one year.', explanation: '정답! 무이자(interest-free) + 12개월(= one year) 급여 공제 상환.' },
+            { key: 'B', text: 'It must be repaid in a single lump sum.', explanation: '12개월 분할 공제.', isTrap: true },
+            { key: 'C', text: 'It is only available to managers.', explanation: '자전거 없는 직원 누구나 신청 가능.' },
+            { key: 'D', text: 'It requires a $60 application fee.', explanation: '$60은 월 통근 보너스.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'twelve monthly = one year / interest-free = carries no interest',
+          threeSecRule: '$800 스캔 → interest-free + twelve monthly → A 10초 컷!',
+          csatTrapNote: '12 months → one year 단위 변환!',
+        },
+      ],
+    },
+    {
+      id: 'm6-p7-double',
+      part: 'part7',
+      setType: '이중 지문',
+      topic: '오피스 이사 업체 견적표 + 고객 일정 확정 이메일 (연계 문제)',
+      docs: [
+        {
+          label: '지문 1: Moving Quote',
+          docType: 'Service Estimate',
+          title: 'SwiftMove Commercial Relocation — Quote #SM-410',
+          headerMeta: ['Client: NorthStar Legal | Distance: 8 miles (Downtown → Harbor Plaza)'],
+          paragraphs: [
+            '• Standard Crew (4 movers + 26-ft truck): $220/hour (4-hour minimum)',
+            '• IT Disconnect & Reconnect Package (up to 25 workstations): $480 flat fee',
+            '• Reusable Eco-Crate Rental (50 plastic crates for 2 weeks): $160',
+            'Weekend Surcharge: Moves scheduled on Saturday or Sunday incur a 15% surcharge on hourly crew labor only. Weekday evening moves (after 6:00 P.M.) carry no surcharge.',
+          ],
+          translation: `고객: 노스스타 로펌 | 거리: 8마일 (도심 → 하버 플라자)
+• 기본 인력 (작업자 4명 + 26피트 트럭): 시간당 $220 (최소 4시간)
+• IT 분리 및 재연결 패키지 (최대 25대 워크스테이션): $480 정액
+• 재사용 친환경 크레이트 대여 (플라스틱 박스 50개, 2주): $160
+주말 할증: 토요일 또는 일요일 이사는 시간당 인력 비용에 한해 15% 할증이 부과됩니다. 평일 야간 이사(오후 6시 이후)는 할증이 없습니다.`,
+        },
+        {
+          label: '지문 2: E-mail',
+          docType: 'E-mail',
+          title: 'Booking Confirmation — Quote #SM-410',
+          headerMeta: [
+            'From: Sandra Wu, Office Administrator <swu@northstarlegal.com>',
+            'To: Dispatch <dispatch@swiftmove.com>',
+            'Date: July 2',
+            'Subject: Scheduling Our Office Move for July 17',
+          ],
+          paragraphs: [
+            'Hello SwiftMove Team,',
+            'Our partners have approved Quote #SM-410. To avoid disrupting client consultations during business hours—and to avoid the weekend surcharge—we would like to schedule our move for Friday evening, July 17, starting at 6:30 P.M.',
+            'We estimate the move will take 5 hours with the 4-person crew. Please include both the IT Disconnect & Reconnect Package for our 18 workstations and the 50 reusable eco-crates (please drop off the crates on July 10 so staff can begin packing a week early).',
+            'Best, Sandra Wu',
+          ],
+          translation: `스위프트무브 팀께,
+파트너들이 견적서 #SM-410을 승인했습니다. 영업시간 중 고객 상담에 지장을 주지 않고 주말 할증도 피하기 위해, 7월 17일 금요일 저녁 오후 6시 30분 시작으로 이사를 예약하고자 합니다.
+4인 작업팀으로 약 5시간이 걸릴 것으로 예상합니다. 워크스테이션 18대를 위한 IT 분리·재연결 패키지와 재사용 친환경 크레이트 50개 모두 포함해 주십시오(직원들이 1주일 전부터 짐을 쌀 수 있도록 7월 10일에 크레이트를 미리 내려주십시오).
+산드라 우 드림`,
+        },
+      ],
+      questions: [
+        {
+          id: 'm6-p7-d1',
+          number: 176,
+          category: '이중 지문 연계 (총 예상 비용 계산)',
+          isCrossReference: true,
+          targetSeconds: 60,
+          prompt: 'If the move takes 5 hours as estimated, how much will NorthStar Legal pay in total?',
+          evidenceSnippets: [
+            'Standard Crew (4 movers + 26-ft truck): $220/hour',
+            'IT Disconnect & Reconnect Package (up to 25 workstations): $480 flat fee',
+            'Reusable Eco-Crate Rental (50 plastic crates for 2 weeks): $160',
+            'Weekday evening moves (after 6:00 P.M.) carry no surcharge.',
+            'Friday evening, July 17, starting at 6:30 P.M.',
+            'estimate the move will take 5 hours',
+          ],
+          paraphrases: [
+            {
+              passageText: '5 hrs × $220 ($1,100) + IT ($480) + Crates ($160) = $1,740 (No surcharge on Friday after 6 PM)',
+              choiceText: '$1,740',
+              note: '인력 5시간($1,100) + IT($480) + 크레이트($160) = $1,740 (금요일 저녁 6:30이라 할증 $0)!',
+            },
+          ],
+          choices: [
+            { key: 'A', text: '$1,520', explanation: '4시간 최소요금($880)으로 계산한 함정!', isTrap: true },
+            { key: 'B', text: '$1,580', explanation: '크레이트($160) 누락 함정.' },
+            { key: 'C', text: '$1,740', explanation: '정답! $1,100(5시간) + $480(IT) + $160(크레이트) = $1,740 (평일 저녁 무할증).' },
+            { key: 'D', text: '$1,905', explanation: '없는 15% 주말 할증($165)을 더한 함정!', isTrap: true },
+          ],
+          answer: 'C',
+          formulaTitle: '금요일 6:30 P.M. = 평일 야간 무할증! $1,100 + $480 + $160 = $1,740',
+          threeSecRule: '5×$220($1,100) + $480 + $160 = $1,740(C)!',
+          csatTrapNote: '금요일 오후 6시 30분은 평일 야간(after 6:00 P.M.)이므로 15% 할증이 붙지 않습니다!',
+        },
+        {
+          id: 'm6-p7-d2',
+          number: 177,
+          category: '이중 지문 연계 (반납 일정)',
+          isCrossReference: true,
+          targetSeconds: 45,
+          prompt: 'When will the two-week rental period for the reusable eco-crates expire?',
+          evidenceSnippets: [
+            'Reusable Eco-Crate Rental (50 plastic crates for 2 weeks): $160',
+            'drop off the crates on July 10',
+          ],
+          paraphrases: [
+            {
+              passageText: 'Drop-off July 10 + 2 weeks (14 days) = July 24',
+              choiceText: 'July 24',
+              note: '7월 10일 수령 + 2주(14일) = 7월 24일!',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'July 16', explanation: '7월 2일 + 14일 함정.' },
+            { key: 'B', text: 'July 17', explanation: '이사 당일.' },
+            { key: 'C', text: 'July 24', explanation: '정답! 7월 10일 크레이트 수령 + 대여 기간 2주(14일) = 7월 24일!' },
+            { key: 'D', text: 'July 31', explanation: '7월 17일 + 14일 함정!', isTrap: true },
+          ],
+          answer: 'C',
+          formulaTitle: '수령일(July 10) + 대여기간(2 weeks = 14 days) = July 24!',
+          threeSecRule: 'July 10 + 14일 = July 24(C)!',
+          csatTrapNote: '이사일(July 17)이 아니라 크레이트 수령일(July 10)부터 2주 계산입니다!',
+        },
+        {
+          id: 'm6-p7-d3',
+          number: 178,
+          category: '세부 이유 파악',
+          targetSeconds: 40,
+          prompt: 'Why did NorthStar Legal choose Friday evening for the move?',
+          evidenceSnippets: [
+            'To avoid disrupting client consultations during business hours—and to avoid the weekend surcharge',
+          ],
+          paraphrases: [
+            {
+              passageText: 'avoid disrupting client consultations ... avoid the weekend surcharge',
+              choiceText: 'To prevent interrupting client meetings while avoiding extra weekend fees',
+              note: 'consultations = client meetings / surcharge = extra fees',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'To prevent interrupting client meetings while avoiding extra weekend fees', explanation: '정답! 영업시간 고객 상담 방해 방지 + 주말 할증 회피.' },
+            { key: 'B', text: 'Because SwiftMove does not operate on weekends', explanation: '주말에도 15% 할증으로 운영.', isTrap: true },
+            { key: 'C', text: 'Because Harbor Plaza forbids daytime deliveries', explanation: '언급 없음.' },
+            { key: 'D', text: 'To qualify for a free IT package', explanation: 'IT 패키지는 $480 유료.' },
+          ],
+          answer: 'A',
+          formulaTitle: '이유 질문 → To avoid ~ 구문 직행!',
+          threeSecRule: '지문 2 "To avoid disrupting client consultations ... and to avoid the weekend surcharge" → A!',
+          csatTrapNote: 'surcharge = extra fee!',
+        },
+        {
+          id: 'm6-p7-d4',
+          number: 179,
+          category: '세부 사실 확인',
+          targetSeconds: 35,
+          prompt: 'How many workstations need to be disconnected and reconnected?',
+          evidenceSnippets: [
+            'IT Disconnect & Reconnect Package for our 18 workstations',
+          ],
+          paraphrases: [
+            {
+              passageText: 'our 18 workstations',
+              choiceText: '18',
+              note: '패키지 한도는 25대지만 실제 노스스타 로펌은 18대!',
+            },
+          ],
+          choices: [
+            { key: 'A', text: '15', explanation: '주말 할증률(15%) 숫자 혼동.' },
+            { key: 'B', text: '18', explanation: '정답! 노스스타 로펌의 워크스테이션 18대.' },
+            { key: 'C', text: '25', explanation: '패키지 최대 한도(up to 25) 함정!', isTrap: true },
+            { key: 'D', text: '50', explanation: '크레이트 개수.' },
+          ],
+          answer: 'B',
+          formulaTitle: '패키지 상한(25) vs 실제 대수(18) 구별!',
+          threeSecRule: '지문 2 "our 18 workstations" → 18(B) 5초 컷!',
+          csatTrapNote: 'up to 25(최대 한도)와 실제 보유 수량(18)을 혼동시키는 단골 숫자 함정입니다.',
+        },
+      ],
+    },
+  ],
+};

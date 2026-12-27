@@ -1,0 +1,516 @@
+import { MockTestConfig } from './mockTestData';
+
+export const MOCK_TEST_SET_8: MockTestConfig = {
+  id: 'mock-rc-mini-8',
+  title: '실전 RC 모의고사 8회 (990 그랜드 파이널)',
+  subtitle: 'Part 5 (6문항) + Part 6 (4문항) + Part 7 단일·이중 (7문항) = 총 17문항 · 제한시간 14분',
+  totalMinutes: 14,
+  part5: [
+    {
+      id: 'm8-p5-1',
+      part: 'part5',
+      category: '품사 자리 3초 컷',
+      difficulty: '기본',
+      targetSeconds: 10,
+      sentence:
+        'The engineering team worked _______ throughout the weekend to restore full power to the eastern substation.',
+      cluePhrases: ['worked', 'throughout the weekend'],
+      choices: [
+        { key: 'A', text: 'tireless', explanation: '형용사.' },
+        { key: 'B', text: 'tirelessly', explanation: '정답! 자동사(worked)를 꾸미는 부사 tirelessly("지칠 줄 모르고/끊임없이")!' },
+        { key: 'C', text: 'tired', explanation: '형용사.' },
+        { key: 'D', text: 'tirelessness', explanation: '명사.' },
+      ],
+      answer: 'B',
+      formulaTitle: 'worked + [부사 tirelessly / diligently / closely]',
+      threeSecRule: '자동사 worked 뒤 부사 자리 → tirelessly 2초 컷!',
+      csatTrapNote: 'work tirelessly/diligently는 칭찬 기사·공지문 단골 표현입니다.',
+      translation: '엔지니어링 팀은 동부 변전소의 전력을 완전히 복구하기 위해 주말 내내 지칠 줄 모르고 일했습니다.',
+    },
+    {
+      id: 'm8-p5-2',
+      part: 'part5',
+      category: '가정법 도치 (990 킬러)',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        '_______ the vendor delivered the custom display shelves on Tuesday as promised, the boutique would have opened on schedule.',
+      cluePhrases: ['the vendor delivered the custom display shelves', 'would have opened'],
+      choices: [
+        { key: 'A', text: 'Had', explanation: '정답! 가정법 과거완료 도치 [Had + 주어 + p.p.(delivered), S + would have p.p.]!' },
+        { key: 'B', text: 'Should', explanation: 'Should + 동사원형(주절 would have opened와 시제 불일치)!', isTrap: true },
+        { key: 'C', text: 'Were', explanation: '목적어(shelves)가 있는 능동 delivered와 결합 불가.' },
+        { key: 'D', text: 'Did', explanation: '가정법 도치 불가.' },
+      ],
+      answer: 'A',
+      formulaTitle: 'Had + S + p.p., S + would have p.p.',
+      threeSecRule: '주절 would have opened + delivered(p.p.) → Had 2초 컷!',
+      csatTrapNote: '가정법 도치(Should vs Had)는 990 만점의 필수 관문입니다.',
+      translation: '거래처가 약속대로 화요일에 맞춤 진열대를 납품했더라면 부티크는 예정대로 문을 열었을 것입니다.',
+    },
+    {
+      id: 'm8-p5-3',
+      part: 'part5',
+      category: '비즈니스 콜로케이션 어휘',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        'All external auditors must sign a strict nondisclosure agreement before gaining access to _______ financial forecasts.',
+      cluePhrases: ['nondisclosure agreement', 'financial forecasts'],
+      choices: [
+        { key: 'A', text: 'proprietary', explanation: '정답! 비밀유지계약서(nondisclosure agreement) + "독점적인/기밀의(proprietary)" 재무 예측!' },
+        { key: 'B', text: 'vacant', explanation: '비어 있는.' },
+        { key: 'C', text: 'portable', explanation: '휴대용의.' },
+        { key: 'D', text: 'adjacent', explanation: '인접한.', isTrap: true },
+      ],
+      answer: 'A',
+      formulaTitle: 'proprietary + information / software / technology / forecasts (독점적/기밀의)',
+      threeSecRule: 'nondisclosure agreement(비밀유지계약) → proprietary 2초 컷!',
+      csatTrapNote: 'proprietary(독점의/기밀의)는 보안·기술 지문 990 핵심 형용사입니다.',
+      translation: '모든 외부 감사관은 기밀 재무 예측 자료에 접근하기 전에 엄격한 비밀유지계약서에 서명해야 합니다.',
+    },
+    {
+      id: 'm8-p5-4',
+      part: 'part5',
+      category: '목적어 취하는 분사구문',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        '_______ with international aviation emission targets, AeroGreen Airlines has transitioned 30 percent of its fleet to sustainable jet fuel.',
+      cluePhrases: ['with international aviation emission targets,', 'AeroGreen Airlines'],
+      choices: [
+        { key: 'A', text: 'Complying', explanation: '정답! comply with는 자동사이므로 수동 과거분사(Complied) 절대 불가 → 능동 현재분사 Complying!' },
+        { key: 'B', text: 'Complied', explanation: '자동사 comply는 과거분사 수동 불가!', isTrap: true },
+        { key: 'C', text: 'Comply', explanation: '동사원형 불가.' },
+        { key: 'D', text: 'Compliance', explanation: '명사(In compliance with만 가능).' },
+      ],
+      answer: 'A',
+      formulaTitle: '자동사 분사구문: Complying with / Adhering to (수동 p.p. 절대 금지!)',
+      threeSecRule: '전치사 with 앞이어도 comply는 자동사! 수동 Complied 탈락 → Complying(990 킬러)!',
+      csatTrapNote: '전치사 앞이라고 무조건 -ed 찍으면 틀리는 최고난도 990 킬러 문제입니다!',
+      translation: '국제 항공 배출 목표를 준수하며 에어로그린 항공은 보유 항공기의 30%를 지속 가능한 항공 연료로 전환했습니다.',
+    },
+    {
+      id: 'm8-p5-5',
+      part: 'part5',
+      category: '토익 필수 숙어·전치사',
+      difficulty: '중급',
+      targetSeconds: 15,
+      sentence:
+        'The annual innovation award was presented to Dr. Alvarez in _______ of her groundbreaking work on seawater desalination.',
+      cluePhrases: ['in', 'of her groundbreaking work'],
+      choices: [
+        { key: 'A', text: 'recognition', explanation: '정답! [in recognition of ~] = ~의 공로를 인정하여! 시상식 지문 1순위 구전치사!' },
+        { key: 'B', text: 'compliance', explanation: 'in compliance with(of 불가).', isTrap: true },
+        { key: 'C', text: 'addition', explanation: 'in addition to(of 불가).' },
+        { key: 'D', text: 'advance', explanation: 'in advance of(~보다 앞서, 시상 문맥 불일치).' },
+      ],
+      answer: 'A',
+      formulaTitle: 'in recognition of + 공로/업적 = ~을 인정하여 (시상식 고정 표현)',
+      threeSecRule: 'award presented + in ___ of her groundbreaking work → in recognition of 2초 컷!',
+      csatTrapNote: '시상식(award) + in recognition of(공로를 인정하여)는 1초 짝꿍입니다.',
+      translation: '연례 혁신상은 해수 담수화에 대한 획기적인 연구 업적을 인정받아 알바레즈 박사에게 수여되었습니다.',
+    },
+    {
+      id: 'm8-p5-6',
+      part: 'part5',
+      category: '접속부사 vs 접속사 함정',
+      difficulty: '990 킬러',
+      targetSeconds: 18,
+      sentence:
+        'The downtown theater’s online booking portal experienced record traffic this morning, _______ all 1,800 opening-night tickets sold out in twelve minutes.',
+      cluePhrases: ['experienced record traffic this morning,', 'all 1,800 opening-night tickets sold out'],
+      choices: [
+        { key: 'A', text: 'so', explanation: '정답! 콤마(,) 뒤에서 두 완전한 절을 인과 연결하는 등위접속사 so!' },
+        { key: 'B', text: 'therefore', explanation: '접속부사! 세미콜론 없이 콤마(,)만으로 두 절을 연결할 수 없음!', isTrap: true },
+        { key: 'C', text: 'consequently', explanation: '접속부사(콤마로 두 절 연결 불가)!' },
+        { key: 'D', text: 'because of', explanation: '전치사(절 연결 불가).' },
+      ],
+      answer: 'A',
+      formulaTitle: '절1 , [so / but / yet] + 절2 vs 절1 ; [therefore / however] , 절2',
+      threeSecRule: '세미콜론(;)이 아니라 콤마(,)만 있습니다! 접속부사 therefore/consequently 탈락 → 접속사 so(990 킬러)!',
+      csatTrapNote: '이번엔 반대로 콤마(,)만 있을 때 therefore를 찍지 말고 접속사 so를 고르는 역함정입니다!',
+      translation: '오늘 아침 시내 극장의 온라인 예매 포털에 역대 최고 트래픽이 몰렸고, 그래서 개막일 밤 티켓 1,800장이 12분 만에 매진되었습니다.',
+    },
+  ],
+  part6: [
+    {
+      id: 'm8-p6-1',
+      part: 'part6',
+      docType: 'Letter',
+      title: '고급 레스토랑 신임 총괄 셰프 취임 및 신메뉴 초대 서신',
+      headerMeta: ['HARBOR TABLE BISTRO', 'October 6', 'Dear Valued Guest,'],
+      body: `As one of Harbor Table Bistro’s most loyal patrons, you are among the first to hear an exciting announcement: Chef Matteo Conti, formerly of Milan’s acclaimed Osteria Luce, has joined our kitchen as Executive Chef. Over the past month, Chef Conti has crafted an autumn tasting menu celebrating organic coastal seafood and heirloom vegetables sourced from local family farms.
+
+To debut his new menu, we are hosting an invitation-only preview dinner on Thursday, October 22, at 7:00 P.M. [131].
+
+Seating is strictly limited to 40 guests to ensure an [132] dining atmosphere. Priority reservations are open exclusively to loyalty club members [133] October 14, after which any remaining tables will be offered to the general public. Please RSVP online or call our concierge desk directly to [134] your table.`,
+      translation: `소중한 고객님께,
+하버 테이블 비스트로의 가장 충성스러운 단골 고객 중 한 분으로서 기쁜 소식을 가장 먼저 전해드립니다. 밀라노의 명성 높은 오스테리아 루체 출신 마테오 콘티 셰프가 저희 주방의 총괄 셰프로 합류했습니다. 지난 한 달간 콘티 셰프는 지역 가족 농장에서 조달한 유기농 연안 해산물과 토종 채소를 활용한 가을 테이스팅 메뉴를 완성했습니다.
+신메뉴를 선보이기 위해 10월 22일 목요일 오후 7시에 초대 전용 프리뷰 디너를 개최합니다. [131] (5코스 식사에는 저희 수석 소믈리에가 엄선한 지역 와인 페어링이 함께 제공됩니다.)
+아늑하고 친밀한 식사 분위기를 보장하기 위해 좌석은 40명으로 엄격히 제한됩니다. 우선 예약은 10월 14일까지 로열티 클럽 회원 전용으로 열리며, 이후 잔여 테이블은 일반 고객에게 제공됩니다. 테이블을 확정하시려면 온라인으로 참석 여부를 회신하거나 컨시어지 데스크로 직접 전화해 주십시오.`,
+      questions: [
+        {
+          id: 'm8-p6-131',
+          blankNumber: 131,
+          category: '문장 삽입',
+          isSentenceInsertion: true,
+          targetSeconds: 25,
+          cluePhrases: ['hosting an invitation-only preview dinner on Thursday, October 22'],
+          choices: [
+            {
+              key: 'A',
+              text: 'The five-course meal will be paired with regional wines selected by our head sommelier.',
+              explanation: '정답! 앞 문장의 프리뷰 디너 초대에 이어 5코스 식사와 와인 페어링 구성을 자연스럽게 소개합니다.',
+            },
+            {
+              key: 'B',
+              text: 'Our lunch takeout counter will close permanently next Monday.',
+              explanation: '점심 테이크아웃 폐쇄는 디너 초대장과 무관.',
+            },
+            {
+              key: 'C',
+              text: 'Chef Conti has decided to retire from cooking next month.',
+              explanation: '신임 총괄 셰프 취임과 정면 모순!',
+              isTrap: true,
+            },
+            {
+              key: 'D',
+              text: 'Valet parking rates at the downtown garage recently doubled.',
+              explanation: '주차 요금 인상은 초대 흐름과 무관.',
+            },
+          ],
+          answer: 'A',
+          formulaTitle: '프리뷰 디너 초대(앞) → 코스 및 와인 페어링 안내(A)!',
+          threeSecRule: 'preview dinner(앞) → five-course meal + wines(A) 10초 컷!',
+          csatTrapNote: '레스토랑 초대장 문장 삽입은 메뉴·와인·코스 설명 보기가 정석 정답입니다.',
+        },
+        {
+          id: 'm8-p6-132',
+          blankNumber: 132,
+          category: '형용사 어휘',
+          targetSeconds: 15,
+          cluePhrases: ['strictly limited to 40 guests to ensure an', 'dining atmosphere'],
+          choices: [
+            { key: 'A', text: 'intimate', explanation: '정답! 정원을 40명으로 제한해 "아늑하고 친밀한(intimate)" 식사 분위기 보장!' },
+            { key: 'B', text: 'crowded', explanation: '붐비는(40명 제한 이유와 정반대 함정!).', isTrap: true },
+            { key: 'C', text: 'urgent', explanation: '긴급한.' },
+            { key: 'D', text: 'expired', explanation: '만료된.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'limited seating → an intimate / exclusive dining atmosphere',
+          threeSecRule: '40명 제한 + an ___ dining atmosphere → intimate 2초 컷!',
+          csatTrapNote: 'intimate(아늑한/소규모의)는 소수 정예 행사·레스토랑 지문의 고급 형용사입니다.',
+        },
+        {
+          id: 'm8-p6-133',
+          blankNumber: 133,
+          category: '시간 전치사 (지속)',
+          targetSeconds: 12,
+          cluePhrases: ['open exclusively to loyalty club members', 'October 14, after which'],
+          choices: [
+            { key: 'A', text: 'until', explanation: '정답! [open ~ until October 14] = 10월 14일까지(계속 열려 있고, after which 그 이후엔 일반 공개)!' },
+            { key: 'B', text: 'within', explanation: '숫자 기간 앞.', isTrap: true },
+            { key: 'C', text: 'during', explanation: '특정 날짜 앞 불가.' },
+            { key: 'D', text: 'since', explanation: '완료시제.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'be open + [until / through] + 날짜, after which ~',
+          threeSecRule: 'open(상태 지속) + October 14 → until 2초 컷!',
+          csatTrapNote: 'be open은 지속 상태이므로 until/through와 짝을 이룹니다.',
+        },
+        {
+          id: 'm8-p6-134',
+          blankNumber: 134,
+          category: '비즈니스 동사 어휘',
+          targetSeconds: 12,
+          cluePhrases: ['call our concierge desk directly to', 'your table'],
+          choices: [
+            { key: 'A', text: 'secure', explanation: '정답! [secure + your table / your spot / tickets] = 좌석/테이블을 확보하다!' },
+            { key: 'B', text: 'resign', explanation: '사임하다.' },
+            { key: 'C', text: 'depart', explanation: '출발하다.' },
+            { key: 'D', text: 'expire', explanation: '만료되다.', isTrap: true },
+          ],
+          answer: 'A',
+          formulaTitle: 'secure / reserve + your table / seat / spot (자리를 확보하다)',
+          threeSecRule: 'RSVP to ___ your table → secure 2초 컷!',
+          csatTrapNote: 'secure는 형용사("안전한") 외에 동사로 "(자리·계약·자금을) 확보하다"가 토익 최빈출 뜻입니다.',
+        },
+      ],
+    },
+  ],
+  part7: [
+    {
+      id: 'm8-p7-single',
+      part: 'part7',
+      setType: '단일 지문',
+      topic: '글로벌 기업 4일 근무제 시범 운영 결과 보도 기사',
+      docs: [
+        {
+          label: '지문 1: Business News Article',
+          docType: 'Article',
+          title: 'NordicDesign Group Makes Four-Day Workweek Permanent After Six-Month Trial',
+          headerMeta: ['By Hannah Lind — European Business Review | June 11'],
+          paragraphs: [
+            'NordicDesign Group, an architectural software firm employing 420 staff across Stockholm and Copenhagen, announced yesterday that it is permanently adopting a four-day workweek with no reduction in employee pay. The decision follows a six-month pilot conducted from December through May.',
+            'During the trial, teams eliminated recurring status meetings shorter than 30 minutes and replaced them with asynchronous written updates. As a result, overall software release velocity rose by 11 percent while voluntary employee turnover fell to its lowest level in eight years. Client satisfaction ratings also improved slightly because engineering teams rotated Fridays off so that live technical support remained available five days a week.',
+            'CEO Henrik Lindholm noted that job applications surged by 240 percent since the pilot began, allowing the firm to cut external recruiting agency fees in half.',
+          ],
+          translation: `스톡홀름과 코펜하겐에 420명의 직원을 둔 건축 소프트웨어 기업 노르딕디자인 그룹은 어제 급여 삭감 없는 주 4일 근무제를 영구 도입한다고 발표했습니다. 이번 결정은 12월부터 5월까지 진행된 6개월 시범 운영에 따른 것입니다.
+시범 기간 동안 팀들은 30분 미만의 반복적 현황 회의를 없애고 비동기 서면 업데이트로 대체했습니다. 그 결과 전체 소프트웨어 출시 속도는 11% 상승했고 자발적 이직률은 8년 만에 최저 수준으로 떨어졌습니다. 또한 엔지니어링 팀이 금요일 휴무를 순환 배정해 실시간 기술 지원이 주 5일 그대로 유지되었기 때문에 고객 만족도 역시 소폭 상승했습니다.
+헨릭 린드홀름 CEO는 시범 운영 시작 이후 입사 지원이 240% 급증해 외부 채용 대행사 수수료를 절반으로 줄일 수 있었다고 밝혔습니다.`,
+        },
+      ],
+      questions: [
+        {
+          id: 'm8-p7-s1',
+          number: 147,
+          category: '세부 방법 파악',
+          targetSeconds: 40,
+          prompt: 'How did NordicDesign Group maintain five-day customer support during the trial?',
+          evidenceSnippets: [
+            'engineering teams rotated Fridays off so that live technical support remained available five days a week.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'rotated Fridays off',
+              choiceText: 'Employees took turns having Fridays off.',
+              note: 'rotated Fridays off = took turns having Fridays off',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'Employees took turns having Fridays off.', explanation: '정답! 엔지니어링 팀이 금요일 휴무를 순환(rotated = took turns) 배정해 주 5일 지원 유지.' },
+            { key: 'B', text: 'It outsourced Friday support to an external agency.', explanation: '외주 언급 없음.', isTrap: true },
+            { key: 'C', text: 'It asked employees to work ten hours on Thursdays.', explanation: '언급 없음.' },
+            { key: 'D', text: 'It reduced employee pay by 11 percent.', explanation: '급여 삭감 없음(no reduction in pay).' },
+          ],
+          answer: 'A',
+          formulaTitle: 'rotated = took turns (순환 근무 동의어!)',
+          threeSecRule: 'five days a week 스캔 → rotated Fridays off → took turns(A) 10초 컷!',
+          csatTrapNote: 'rotate(순환하다) = take turns!',
+        },
+        {
+          id: 'm8-p7-s2',
+          number: 148,
+          category: '세부 결과 파악',
+          targetSeconds: 40,
+          prompt: 'What financial benefit did CEO Henrik Lindholm mention as a result of the pilot?',
+          evidenceSnippets: [
+            'allowing the firm to cut external recruiting agency fees in half.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'cut external recruiting agency fees in half',
+              choiceText: 'Hiring agency expenses dropped by 50 percent.',
+              note: 'cut in half = dropped by 50 percent / recruiting agency fees = hiring agency expenses',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'Office rent in Copenhagen decreased.', explanation: '임대료 언급 없음.' },
+            { key: 'B', text: 'Hiring agency expenses dropped by 50 percent.', explanation: '정답! 외부 채용 대행사 수수료가 절반(in half = 50 percent)으로 감소.' },
+            { key: 'C', text: 'Software license prices rose by 11 percent.', explanation: '11%는 출시 속도 향상.', isTrap: true },
+            { key: 'D', text: 'Employee salaries were frozen for eight years.', explanation: '8년은 최저 이직률 기록.' },
+          ],
+          answer: 'B',
+          formulaTitle: 'cut in half = dropped by 50 percent!',
+          threeSecRule: 'Henrik Lindholm 스캔 → cut external recruiting agency fees in half → 50 percent(B)!',
+          csatTrapNote: 'in half ↔ 50 percent, double ↔ 100 percent increase 수치 치환!',
+        },
+        {
+          id: 'm8-p7-s3',
+          number: 149,
+          category: '세부 변화 확인',
+          targetSeconds: 35,
+          prompt: 'What workplace practice did teams eliminate during the trial?',
+          evidenceSnippets: [
+            'eliminated recurring status meetings shorter than 30 minutes and replaced them with asynchronous written updates.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'recurring status meetings shorter than 30 minutes',
+              choiceText: 'Brief regular check-in meetings',
+              note: 'recurring = regular / shorter than 30 minutes = brief',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'Brief regular check-in meetings', explanation: '정답! 30분 미만의 반복적 현황 회의(brief regular check-in meetings) 폐지.' },
+            { key: 'B', text: 'Written project progress reports', explanation: '오히려 서면 업데이트로 대체함.', isTrap: true },
+            { key: 'C', text: 'Live technical support for clients', explanation: '주 5일 유지.' },
+            { key: 'D', text: 'International collaboration between Stockholm and Copenhagen', explanation: '언급 없음.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'recurring = regular / shorter than 30 minutes = brief',
+          threeSecRule: '2문단 첫 문장 "eliminated recurring status meetings shorter than 30 minutes" → A!',
+          csatTrapNote: 'eliminate(없애다)와 replace with(대체하다)를 반대로 읽지 않도록 주의하세요.',
+        },
+      ],
+    },
+    {
+      id: 'm8-p7-double',
+      part: 'part7',
+      setType: '이중 지문',
+      topic: '산업 박람회 부스 요금표 + 참가 기업 취소/변경 이메일 (990 그랜드 파이널 연계)',
+      docs: [
+        {
+          label: '지문 1: Exhibitor Rate Card',
+          docType: 'Trade Show Brochure',
+          title: 'GreenTech Expo 2026 — Exhibitor Booth Packages (Chicago)',
+          headerMeta: ['Event Dates: November 19–21 | Early-Bird Deadline: August 31'],
+          paragraphs: [
+            '• Standard Booth (10×10 ft): $2,200 (Early-Bird: $1,950) | Includes 2 exhibitor badges & 1 skirted table.',
+            '• Corner Premium Booth (10×20 ft): $3,800 (Early-Bird: $3,400) | Includes 4 exhibitor badges, 2 tables & high-speed Wi-Fi.',
+            '• Additional Exhibitor Badges: $85 per person.',
+            'Cancellation & Transfer Policy: Full refund if canceled before September 15; 50% refund between September 15 and October 15; no refunds after October 15. Booth transfers to an affiliated subsidiary are permitted free of charge until November 1.',
+          ],
+          translation: `행사 기간: 11월 19~21일 | 얼리버드 마감: 8월 31일
+• 스탠다드 부스 (10×10피트): $2,200 (얼리버드 $1,950) | 참가자 배지 2개 & 테이블 1개 포함.
+• 코너 프리미엄 부스 (10×20피트): $3,800 (얼리버드 $3,400) | 참가자 배지 4개, 테이블 2개 & 초고속 Wi-Fi 포함.
+• 추가 참가자 배지: 1인당 $85.
+취소 및 양도 정책: 9월 15일 전 취소 시 전액 환불; 9월 15일~10월 15일 취소 시 50% 환불; 10월 15일 이후 환불 불가. 계열 자회사로의 부스 양도는 11월 1일까지 무료 허용.`,
+        },
+        {
+          label: '지문 2: E-mail',
+          docType: 'E-mail',
+          title: 'Booth Transfer & Extra Badges — Booth #C-104',
+          headerMeta: [
+            'From: Grace Jung, Marketing VP <gjung@solarisgrid.com>',
+            'To: Exhibitor Relations <exhibitors@greentechexpo.org>',
+            'Date: October 20',
+            'Subject: Transferring Booth #C-104 to Our Subsidiary',
+          ],
+          paragraphs: [
+            'Dear GreenTech Expo Team,',
+            'Back on August 18, Solaris Grid reserved Corner Premium Booth #C-104 at the early-bird rate. Unfortunately, our core grid-inverter launch has been pushed to Q1 2027, and we realize it is now past the window for a partial refund.',
+            'Rather than forfeiting our reservation, we would like to transfer Booth #C-104 to our wholly owned battery subsidiary, Solaris Storage Inc., which is eager to showcase its new home-battery system in Chicago. Solaris Storage plans to send six engineers to staff the booth, so please invoice us for the extra badges needed beyond the standard package allowance.',
+            'Please send the transfer confirmation form so we can finalize everything this week.',
+            'Regards, Grace Jung',
+          ],
+          translation: `그린테크 엑스포 팀께,
+지난 8월 18일에 솔라리스 그리드는 얼리버드 요금으로 코너 프리미엄 부스 #C-104를 예약했습니다. 유감스럽게도 저희 핵심 그리드 인버터 출시가 2027년 1분기로 미뤄졌고, 이제 부분 환불 기간도 지났다는 것을 알고 있습니다.
+예약을 포기하는 대신, 시카고에서 새 가정용 배터리 시스템을 선보이고 싶어 하는 당사의 완전자회사 솔라리스 스토리지에 부스 #C-104를 양도하고자 합니다. 솔라리스 스토리지는 부스 운영을 위해 엔지니어 6명을 파견할 예정이므로 기본 패키지 포함 수량을 초과하는 추가 배지 비용을 청구해 주십시오.
+이번 주 안에 모든 절차를 마무리할 수 있도록 양도 확인 양식을 보내주십시오.
+그레이스 정 드림`,
+        },
+      ],
+      questions: [
+        {
+          id: 'm8-p7-d1',
+          number: 176,
+          category: '이중 지문 연계 (추가 배지 비용 계산)',
+          isCrossReference: true,
+          targetSeconds: 60,
+          prompt: 'How much will Solaris Storage Inc. be invoiced for the additional exhibitor badges?',
+          evidenceSnippets: [
+            'Corner Premium Booth (10×20 ft): $3,800 (Early-Bird: $3,400) | Includes 4 exhibitor badges',
+            'Additional Exhibitor Badges: $85 per person.',
+            'Solaris Storage plans to send six engineers to staff the booth',
+          ],
+          paraphrases: [
+            {
+              passageText: '6 engineers needed - 4 badges included (Corner Premium) = 2 extra badges × $85 = $170',
+              choiceText: '$170',
+              note: '990 파이널 연계 계산! 6명 중 코너 프리미엄 기본 포함 4명 차감 → 추가 2명 × $85 = $170!',
+            },
+          ],
+          choices: [
+            { key: 'A', text: '$85', explanation: '1명분만 계산한 함정.' },
+            { key: 'B', text: '$170', explanation: '정답! 6명 - 기본 포함 4명(Corner Premium) = 추가 2명 × $85 = $170!' },
+            { key: 'C', text: '$340', explanation: 'Standard Booth(2명 포함)로 착각해 4명 × $85 계산한 킬러 함정!', isTrap: true },
+            { key: 'D', text: '$510', explanation: '6명 전체 × $85 계산한 함정!', isTrap: true },
+          ],
+          answer: 'B',
+          formulaTitle: '추가 배지 = 필요 인원(6) - Corner Premium 기본 포함(4) = 2 × $85 = $170!',
+          threeSecRule: '6 - 4 = 2명 추가 → 2 × $85 = $170(B)!',
+          csatTrapNote: 'Standard(2개 포함)와 Corner Premium(4개 포함)을 정확히 구분해야 함정 C($340)를 피합니다!',
+        },
+        {
+          id: 'm8-p7-d2',
+          number: 177,
+          category: '이중 지문 연계 (양도 가능 여부)',
+          isCrossReference: true,
+          targetSeconds: 45,
+          prompt: 'What is indicated about Solaris Grid’s request to transfer Booth #C-104?',
+          evidenceSnippets: [
+            'Booth transfers to an affiliated subsidiary are permitted free of charge until November 1.',
+            'Date: October 20',
+            'transfer Booth #C-104 to our wholly owned battery subsidiary, Solaris Storage Inc.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'October 20 ≤ November 1 + wholly owned subsidiary → free of charge',
+              choiceText: 'It can be processed at no cost because it was requested before November 1.',
+              note: '10월 20일 요청(11월 1일 마감 전) + 완전자회사 양도 → 무료 처리!',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'It can be processed at no cost because it was requested before November 1.', explanation: '정답! 11월 1일 마감 전인 10월 20일에 자회사 양도를 요청했으므로 무료 가능.' },
+            { key: 'B', text: 'It will qualify for a 50% refund of the booth fee.', explanation: '50% 환불은 10월 15일 마감(지남)!', isTrap: true },
+            { key: 'C', text: 'It is not allowed after October 15.', explanation: '환불은 10/15 마감이지만 자회사 양도는 11/1까지 가능!' },
+            { key: 'D', text: 'It requires purchasing a new table and Wi-Fi package.', explanation: 'Corner Premium에 이미 포함.' },
+          ],
+          answer: 'A',
+          formulaTitle: '환불 마감(Oct 15, 지남) vs 자회사 양도 마감(Nov 1, 가능)!',
+          threeSecRule: 'Date: October 20 ≤ November 1 + subsidiary → free of charge(A)!',
+          csatTrapNote: '두 가지 마감일(환불 10/15 vs 양도 11/1)이 나올 때는 이메일 날짜(10/20)가 어디에 속하는지 정확히 찍으세요!',
+        },
+        {
+          id: 'm8-p7-d3',
+          number: 178,
+          category: '이중 지문 연계 (기존 결제 금액)',
+          isCrossReference: true,
+          targetSeconds: 45,
+          prompt: 'How much did Solaris Grid originally pay for Booth #C-104 on August 18?',
+          evidenceSnippets: [
+            'Early-Bird Deadline: August 31',
+            'Corner Premium Booth (10×20 ft): $3,800 (Early-Bird: $3,400)',
+            'Back on August 18, Solaris Grid reserved Corner Premium Booth #C-104 at the early-bird rate.',
+          ],
+          paraphrases: [
+            {
+              passageText: 'August 18 (≤ Aug 31 Early-Bird) + Corner Premium = $3,400',
+              choiceText: '$3,400',
+              note: '8월 18일 얼리버드 예약 → $3,400!',
+            },
+          ],
+          choices: [
+            { key: 'A', text: '$1,950', explanation: 'Standard 얼리버드 가격.' },
+            { key: 'B', text: '$2,200', explanation: 'Standard 정가.' },
+            { key: 'C', text: '$3,400', explanation: '정답! Corner Premium 얼리버드 요금 $3,400.' },
+            { key: 'D', text: '$3,800', explanation: 'Corner Premium 일반 정가 함정!', isTrap: true },
+          ],
+          answer: 'C',
+          formulaTitle: 'August 18 (Early-Bird) + Corner Premium → $3,400!',
+          threeSecRule: '지문 1 Corner Premium Early-Bird: $3,400(C) 10초 컷!',
+          csatTrapNote: '일반가($3,800)와 얼리버드가($3,400)를 구분하세요.',
+        },
+        {
+          id: 'm8-p7-d4',
+          number: 179,
+          category: '세부 이유 파악',
+          targetSeconds: 35,
+          prompt: 'Why will Solaris Grid itself no longer exhibit at GreenTech Expo?',
+          evidenceSnippets: [
+            'our core grid-inverter launch has been pushed to Q1 2027',
+          ],
+          paraphrases: [
+            {
+              passageText: 'core grid-inverter launch has been pushed to Q1 2027',
+              choiceText: 'Its main product release was delayed until next year.',
+              note: 'pushed to Q1 2027 = delayed until next year',
+            },
+          ],
+          choices: [
+            { key: 'A', text: 'Its main product release was delayed until next year.', explanation: '정답! 핵심 제품(grid-inverter) 출시가 2027년 1분기로 연기됨.' },
+            { key: 'B', text: 'Its six engineers are attending a different conference.', explanation: '6명은 자회사 Solaris Storage 소속.' },
+            { key: 'C', text: 'It missed the August 31 early-bird deadline.', explanation: '8월 18일에 얼리버드 예약 완료.', isTrap: true },
+            { key: 'D', text: 'It was acquired by another energy company.', explanation: '인수 언급 없음.' },
+          ],
+          answer: 'A',
+          formulaTitle: 'pushed to Q1 2027 = delayed until next year!',
+          threeSecRule: '지문 2 "grid-inverter launch has been pushed to Q1 2027" → A 10초 컷!',
+          csatTrapNote: 'push (back) to ~ = postpone / delay!',
+        },
+      ],
+    },
+  ],
+};

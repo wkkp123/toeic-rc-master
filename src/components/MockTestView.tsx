@@ -312,7 +312,7 @@ export const MockTestView: React.FC = () => {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
             <div>
               <span className="badge badge-indigo" style={{ marginBottom: 8 }}>
-                실전 통합 RC 모의고사 · 총 {MOCK_TEST_SETS.length}개 회차 (85문항)
+                실전 통합 RC 모의고사 · 총 {MOCK_TEST_SETS.length}개 회차 ({MOCK_TEST_SETS.length * 17}문항)
               </span>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 800 }}>
                 응시할 모의고사 회차를 선택하세요

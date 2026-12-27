@@ -291,7 +291,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             실전 RC 모의고사 모드 ({MOCK_TEST_SETS.length}개 회차 · 총 {MOCK_TEST_SETS.length * 17}문항)
           </h3>
           <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
-            파트별 드릴({allIds.length}문항)과 겹치지 않는 전용 실전 모의고사 5회분으로 구성했습니다.
+            파트별 드릴({allIds.length}문항)과 겹치지 않는 전용 실전 모의고사 {MOCK_TEST_SETS.length}회분으로 구성했습니다.
             숫자키(1~4)와 Space바로 초고속 풀이하고, 회차별 495점 환산 최고 기록과 990 마스터 오답 리뷰를 확인하세요.
           </p>
         </div>
