@@ -13,6 +13,7 @@ import {
   Plus,
   RotateCcw,
   Sparkles,
+  Target,
   XCircle,
   Zap,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ import { PART6_PASSAGES } from '../data/part6Data';
 import { PART7_SETS } from '../data/part7Data';
 import { PART7_TRANSLATIONS } from '../data/part7Translations';
 import { renderHighlightedText, renderPart6Body } from '../utils/highlight';
+import { getPart7Playbook } from '../utils/part7Playbook';
 
 interface PartMasteryViewProps {
   activePart: PartType;
@@ -62,6 +64,7 @@ export const PartMasteryView: React.FC<PartMasteryViewProps> = ({
   const [quickWord, setQuickWord] = useState('');
   const [quickMeaning, setQuickMeaning] = useState('');
   const [quickSavedMsg, setQuickSavedMsg] = useState(false);
+  const [showPlaybook, setShowPlaybook] = useState(true);
   // Part 5 filters
   const [p5StatusFilter, setP5StatusFilter] = useState<'all' | 'unsolved' | 'wrong'>('all');
   const [p5CategoryFilter, setP5CategoryFilter] = useState<string>('all');
@@ -493,6 +496,15 @@ export const PartMasteryView: React.FC<PartMasteryViewProps> = ({
           >
             <Languages size={14} /> {showTranslation ? '해석 ON (T)' : '전문 해석 (T)'}
           </button>
+          {activePart === 'part7' && (
+            <button
+              type="button"
+              className={`btn btn-sm ${showPlaybook ? 'btn-soft' : 'btn-secondary'}`}
+              onClick={() => setShowPlaybook((v) => !v)}
+            >
+              <Target size={14} /> {showPlaybook ? '행동강령 ON' : '행동강령 OFF'}
+            </button>
+          )}
           {onQuickAddWord && (
             <button
               type="button"
@@ -1134,7 +1146,9 @@ export const PartMasteryView: React.FC<PartMasteryViewProps> = ({
                     <span className="badge badge-indigo">Q{q.number}</span>
                     <span className="badge badge-slate">{q.category}</span>
                     {q.isCrossReference && (
-                      <span className="badge badge-rose">이중 지문 연계</span>
+                      <span className="badge badge-rose">
+                        {set.setType === '삼중 지문' ? '삼중 지문 연계' : '이중 지문 연계'}
+                      </span>
                     )}
                   </div>
                   <span className="badge badge-slate">
@@ -1143,6 +1157,35 @@ export const PartMasteryView: React.FC<PartMasteryViewProps> = ({
                     {q.targetSeconds}초
                   </span>
                 </div>
+
+                {showPlaybook &&
+                  (() => {
+                    const pb = getPart7Playbook({
+                      category: q.category,
+                      prompt: q.prompt,
+                      setType: set.setType,
+                      isCrossReference: q.isCrossReference,
+                    });
+                    return (
+                      <div className="playbook-box">
+                        <div className="playbook-header">
+                          <span className="playbook-title">
+                            <Target size={15} /> 990 Part 7 행동강령
+                          </span>
+                          <span className="badge badge-indigo">{pb.badge}</span>
+                        </div>
+                        <ol className="playbook-steps">
+                          {pb.steps.map((step, sIdx) => (
+                            <li key={sIdx}>
+                              <span className="playbook-step-num">{sIdx + 1}</span>
+                              <span>{step}</span>
+                            </li>
+                          ))}
+                        </ol>
+                        <div className="playbook-rule">📌 철칙: {pb.goldenRule}</div>
+                      </div>
+                    );
+                  })()}
 
                 <div className="question-sentence" style={{ fontSize: '1.04rem', padding: '14px 16px' }}>
                   {q.prompt}

@@ -13,6 +13,7 @@ import {
   RotateCcw,
   Send,
   Sparkles,
+  Target,
   Trophy,
   XCircle,
   Zap,
@@ -28,6 +29,7 @@ import {
   PartType,
 } from '../types/toeic';
 import { renderHighlightedText, renderPart6Body } from '../utils/highlight';
+import { getPart7Playbook } from '../utils/part7Playbook';
 
 type MockPhase = 'intro' | 'running' | 'result' | 'review';
 
@@ -567,6 +569,34 @@ export const MockTestView: React.FC = () => {
           {renderHighlightedText(q.sentence, q.cluePhrases, isReview, 'clue')}
         </div>
       )}
+
+      {isReview && q.part === 'part7' && q.p7Set && q.prompt && (() => {
+        const pb = getPart7Playbook({
+          category: q.category,
+          prompt: q.prompt,
+          setType: q.p7Set.setType,
+          isCrossReference: q.category.includes('연계'),
+        });
+        return (
+          <div className="playbook-box">
+            <div className="playbook-header">
+              <span className="playbook-title">
+                <Target size={15} /> 990 Part 7 행동강령
+              </span>
+              <span className="badge badge-indigo">{pb.badge}</span>
+            </div>
+            <ol className="playbook-steps">
+              {pb.steps.map((step, sIdx) => (
+                <li key={sIdx}>
+                  <span className="playbook-step-num">{sIdx + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="playbook-rule">📌 철칙: {pb.goldenRule}</div>
+          </div>
+        );
+      })()}
 
       {q.prompt && (
         <div className="question-sentence" style={{ fontSize: '1.04rem', padding: '14px 16px' }}>
