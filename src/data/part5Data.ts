@@ -3,6 +3,10 @@ import { PART5_BATCH_2 } from './part5Batch2';
 import { PART5_BATCH_3 } from './part5Batch3';
 import { PART5_BATCH_4 } from './part5Batch4';
 import { PART5_BATCH_5 } from './part5Batch5';
+import { PART5_BATCH_6 } from './part5Batch6';
+import { PART5_BATCH_7 } from './part5Batch7';
+import { PART5_BATCH_8 } from './part5Batch8';
+import { PART5_BATCH_9 } from './part5Batch9';
 
 const PART5_BATCH_1: Part5Question[] = [
   {
@@ -243,4 +247,8 @@ export const PART5_QUESTIONS: Part5Question[] = [
   ...PART5_BATCH_3,
   ...PART5_BATCH_4,
   ...PART5_BATCH_5,
+  ...PART5_BATCH_6,
+  ...PART5_BATCH_7,
+  ...PART5_BATCH_8,
+  ...PART5_BATCH_9,
 ];
