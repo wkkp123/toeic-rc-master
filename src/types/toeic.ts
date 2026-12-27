@@ -62,6 +62,7 @@ export interface Part7Doc {
   title: string;
   headerMeta?: string[];
   paragraphs: string[];
+  translation?: string;
 }
 
 export interface Part7QuestionItem {
@@ -83,10 +84,21 @@ export interface Part7QuestionItem {
 export interface Part7PassageSet {
   id: string;
   part: 'part7';
-  setType: '단일 지문' | '이중 지문';
+  setType: '단일 지문' | '이중 지문' | '삼중 지문';
   topic: string;
   docs: Part7Doc[];
   questions: Part7QuestionItem[];
+}
+
+export interface VocabItem {
+  id: string;
+  word: string;
+  pos: string; // 명사, 동사, 형용사, 부사, 숙어
+  meaning: string;
+  collocation: string;
+  part: 'Part 5' | 'Part 6' | 'Part 7' | '내 단어';
+  csatTip?: string;
+  isCustom?: boolean;
 }
 
 export interface FormulaCard {

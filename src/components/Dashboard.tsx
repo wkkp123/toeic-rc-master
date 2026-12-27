@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   ArrowRight,
+  BookMarked,
   BookOpen,
   Clock,
   Flame,
@@ -21,6 +22,7 @@ interface DashboardProps {
   onSelectPart: (part: PartType) => void;
   onStartMock: () => void;
   onOpenFormulas: () => void;
+  onOpenVocab: () => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({
@@ -28,6 +30,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onSelectPart,
   onStartMock,
   onOpenFormulas,
+  onOpenVocab,
 }) => {
   const p5Ids = PART5_QUESTIONS.map((q) => q.id);
   const p6Ids = PART6_PASSAGES.flatMap((p) => p.questions.map((q) => q.id));
@@ -81,9 +84,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
     },
     {
       part: 'part7' as PartType,
-      title: 'Part 7 · 단일 & 이중 독해',
-      goal: '목표 55분 (스캐닝·패러프레이징)',
-      desc: '정독 금지! 질문 앵커 스캐닝 → 동의어 치환 매칭 + 이중 지문 날짜·금액 연계 공략.',
+      title: 'Part 7 · 단일·이중·삼중 독해',
+      goal: '목표 55분 (스캐닝·3중 연계)',
+      desc: '정독 금지! 질문 앵커 스캐닝 → 동의어 치환 매칭 + 이중·삼중 지문 날짜·금액 연계 & 전체 한글 해석.',
       tip: '본문 단어 그대로 나온 보기는 함정! 치환 표현을 찾으세요',
       stats: s7,
       badgeClass: 'badge-emerald',
@@ -172,13 +175,22 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <h2 style={{ fontSize: '1.22rem', fontWeight: 800 }}>
           파트별 마스터 훈련
         </h2>
-        <button
-          type="button"
-          className="btn btn-soft btn-sm"
-          onClick={onOpenFormulas}
-        >
-          <BookOpen size={15} /> 990 마스터 3초 공식집 보기
-        </button>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="btn btn-soft btn-sm"
+            onClick={onOpenVocab}
+          >
+            <BookMarked size={15} /> 990 기출 단어장 (90+어휘)
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={onOpenFormulas}
+          >
+            <BookOpen size={15} /> 3초 공식집
+          </button>
+        </div>
       </div>
 
       <section className="grid-3" style={{ marginBottom: 24 }}>

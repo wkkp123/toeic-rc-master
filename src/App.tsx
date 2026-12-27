@@ -1,35 +1,76 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, GraduationCap, Home, Layers } from 'lucide-react';
-import { ChoiceKey, MasteryProgress, PartType } from './types/toeic';
+import { BookMarked, BookOpen, GraduationCap, Home, Layers } from 'lucide-react';
+import { ChoiceKey, MasteryProgress, PartType, VocabItem } from './types/toeic';
 import { Dashboard } from './components/Dashboard';
 import { PartMasteryView } from './components/PartMasteryView';
 import { MockTestView } from './components/MockTestView';
 import { FormulaCheatSheet } from './components/FormulaCheatSheet';
+import { VocabView } from './components/VocabView';
 
-type MainTab = 'home' | 'mastery' | 'mock' | 'formulas';
+type MainTab = 'home' | 'mastery' | 'mock' | 'vocab' | 'formulas';
 
 const STORAGE_KEY = 'toeic-rc-990-master-progress-v1';
+const VOCAB_CUSTOM_KEY = 'toeic-rc-990-vocab-custom-v1';
+const VOCAB_MASTERED_KEY = 'toeic-rc-990-vocab-mastered-v1';
+const VOCAB_STARRED_KEY = 'toeic-rc-990-vocab-starred-v1';
+
+function loadJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) return JSON.parse(raw);
+  } catch {
+    // ignore
+  }
+  return fallback;
+}
 
 export default function App() {
   const [tab, setTab] = useState<MainTab>('home');
   const [activePart, setActivePart] = useState<PartType>('part5');
-  const [progress, setProgress] = useState<MasteryProgress>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
-    } catch {
-      // ignore storage errors
-    }
-    return { solved: {} };
-  });
+  const [progress, setProgress] = useState<MasteryProgress>(() =>
+    loadJson<MasteryProgress>(STORAGE_KEY, { solved: {} })
+  );
+  const [customWords, setCustomWords] = useState<VocabItem[]>(() =>
+    loadJson<VocabItem[]>(VOCAB_CUSTOM_KEY, [])
+  );
+  const [masteredIds, setMasteredIds] = useState<Record<string, boolean>>(() =>
+    loadJson<Record<string, boolean>>(VOCAB_MASTERED_KEY, {})
+  );
+  const [starredIds, setStarredIds] = useState<Record<string, boolean>>(() =>
+    loadJson<Record<string, boolean>>(VOCAB_STARRED_KEY, {})
+  );
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [progress]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(VOCAB_CUSTOM_KEY, JSON.stringify(customWords));
+    } catch {
+      // ignore
+    }
+  }, [customWords]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(VOCAB_MASTERED_KEY, JSON.stringify(masteredIds));
+    } catch {
+      // ignore
+    }
+  }, [masteredIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(VOCAB_STARRED_KEY, JSON.stringify(starredIds));
+    } catch {
+      // ignore
+    }
+  }, [starredIds]);
 
   const handleRecordAnswer = (
     questionId: string,
@@ -51,6 +92,20 @@ export default function App() {
       questionIds.forEach((id) => delete next[id]);
       return { solved: next };
     });
+  };
+
+  const handleAddCustomWord = (item: Omit<VocabItem, 'id' | 'part' | 'isCustom'>) => {
+    const newItem: VocabItem = {
+      ...item,
+      id: `custom-${Date.now()}`,
+      part: '내 단어',
+      isCustom: true,
+    };
+    setCustomWords((prev) => [newItem, ...prev]);
+  };
+
+  const handleDeleteCustomWord = (id: string) => {
+    setCustomWords((prev) => prev.filter((w) => w.id !== id));
   };
 
   return (
@@ -86,6 +141,13 @@ export default function App() {
             </button>
             <button
               type="button"
+              className={`nav-tab ${tab === 'vocab' ? 'active' : ''}`}
+              onClick={() => setTab('vocab')}
+            >
+              <BookMarked size={16} /> 단어장
+            </button>
+            <button
+              type="button"
               className={`nav-tab ${tab === 'formulas' ? 'active' : ''}`}
               onClick={() => setTab('formulas')}
             >
@@ -105,6 +167,7 @@ export default function App() {
             }}
             onStartMock={() => setTab('mock')}
             onOpenFormulas={() => setTab('formulas')}
+            onOpenVocab={() => setTab('vocab')}
           />
         )}
 
@@ -115,10 +178,27 @@ export default function App() {
             progress={progress}
             onRecordAnswer={handleRecordAnswer}
             onResetPart={handleResetPart}
+            onQuickAddWord={handleAddCustomWord}
           />
         )}
 
         {tab === 'mock' && <MockTestView />}
+
+        {tab === 'vocab' && (
+          <VocabView
+            customWords={customWords}
+            masteredIds={masteredIds}
+            starredIds={starredIds}
+            onToggleMastered={(id) =>
+              setMasteredIds((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onToggleStarred={(id) =>
+              setStarredIds((prev) => ({ ...prev, [id]: !prev[id] }))
+            }
+            onAddCustomWord={handleAddCustomWord}
+            onDeleteCustomWord={handleDeleteCustomWord}
+          />
+        )}
 
         {tab === 'formulas' && <FormulaCheatSheet />}
       </main>

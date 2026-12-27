@@ -8,6 +8,7 @@ import {
   Clock,
   Flag,
   Keyboard,
+  Languages,
   Play,
   RotateCcw,
   Send,
@@ -17,6 +18,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { MOCK_TEST_SETS } from '../data/mockTestData';
+import { PART7_TRANSLATIONS } from '../data/part7Translations';
 import {
   ChoiceItem,
   ChoiceKey,
@@ -163,6 +165,7 @@ export const MockTestView: React.FC = () => {
   const [remainingSec, setRemainingSec] = useState(totalSeconds);
   const [usedSec, setUsedSec] = useState(0);
   const [autoAdvance, setAutoAdvance] = useState(false);
+  const [showTranslation, setShowTranslation] = useState(false);
 
   const saveScoreToHistory = useCallback(
     (finalAnswers: Record<string, ChoiceKey>) => {
@@ -282,6 +285,12 @@ export const MockTestView: React.FC = () => {
       if (phase === 'running' && lower === 'f' && q) {
         e.preventDefault();
         setFlagged((prev) => ({ ...prev, [q.id]: !prev[q.id] }));
+        return;
+      }
+
+      if (phase === 'review' && lower === 't') {
+        e.preventDefault();
+        setShowTranslation((v) => !v);
       }
     };
 
@@ -690,9 +699,18 @@ export const MockTestView: React.FC = () => {
               <Send size={14} /> 시험 제출 ({answeredCount}/{allQuestions.length})
             </button>
           ) : (
-            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setPhase('result')}>
-              리포트 보기
-            </button>
+            <>
+              <button
+                type="button"
+                className={`btn btn-sm ${showTranslation ? 'btn-soft' : 'btn-secondary'}`}
+                onClick={() => setShowTranslation((v) => !v)}
+              >
+                <Languages size={14} /> {showTranslation ? '해석 ON (T)' : '지문 해석 (T)'}
+              </button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setPhase('result')}>
+                리포트 보기
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -762,6 +780,25 @@ export const MockTestView: React.FC = () => {
                 }
               )}
             </div>
+            {isReview && showTranslation && q.p6Passage.translation && (
+              <div
+                style={{
+                  marginTop: 14,
+                  padding: '12px 14px',
+                  borderRadius: 10,
+                  background: '#f8fafc',
+                  border: '1px solid var(--border)',
+                  fontSize: '0.86rem',
+                  color: 'var(--text-secondary)',
+                  whiteSpace: 'pre-line',
+                }}
+              >
+                <div style={{ fontWeight: 800, color: 'var(--primary)', marginBottom: 6 }}>
+                  🇰🇷 지문 전문 해석
+                </div>
+                {q.p6Passage.translation}
+              </div>
+            )}
           </div>
           {renderQuestionCard()}
         </div>
@@ -770,31 +807,54 @@ export const MockTestView: React.FC = () => {
       {q.part === 'part7' && q.p7Set && (
         <div className="split-pane">
           <div className="passage-box">
-            {q.p7Set.docs.map((doc, dIdx) => (
-              <div key={dIdx} className="doc-card">
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                  <span className="badge badge-emerald">{doc.label}</span>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{doc.docType}</span>
-                </div>
-                <h3 style={{ fontSize: '1.02rem', fontWeight: 800 }}>{doc.title}</h3>
-                {doc.headerMeta && (
-                  <div className="doc-meta">
-                    {doc.headerMeta.map((l, i) => (
-                      <div key={i}>
-                        {renderHighlightedText(l, q.cluePhrases, isReview, 'evidence')}
-                      </div>
+            {q.p7Set.docs.map((doc, dIdx) => {
+              const docTranslation =
+                doc.translation || PART7_TRANSLATIONS[`${q.p7Set!.id}:${dIdx}`];
+              return (
+                <div key={dIdx} className="doc-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+                    <span className="badge badge-emerald">{doc.label}</span>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{doc.docType}</span>
+                  </div>
+                  <h3 style={{ fontSize: '1.02rem', fontWeight: 800 }}>{doc.title}</h3>
+                  {doc.headerMeta && (
+                    <div className="doc-meta">
+                      {doc.headerMeta.map((l, i) => (
+                        <div key={i}>
+                          {renderHighlightedText(l, q.cluePhrases, isReview, 'evidence')}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div className="passage-text">
+                    {doc.paragraphs.map((p, pIdx) => (
+                      <p key={pIdx}>
+                        {renderHighlightedText(p, q.cluePhrases, isReview, 'evidence')}
+                      </p>
                     ))}
                   </div>
-                )}
-                <div className="passage-text">
-                  {doc.paragraphs.map((p, pIdx) => (
-                    <p key={pIdx}>
-                      {renderHighlightedText(p, q.cluePhrases, isReview, 'evidence')}
-                    </p>
-                  ))}
+                  {isReview && showTranslation && docTranslation && (
+                    <div
+                      style={{
+                        marginTop: 14,
+                        padding: '12px 14px',
+                        borderRadius: 10,
+                        background: '#f8fafc',
+                        border: '1px solid var(--border)',
+                        fontSize: '0.86rem',
+                        color: 'var(--text-secondary)',
+                        whiteSpace: 'pre-line',
+                      }}
+                    >
+                      <div style={{ fontWeight: 800, color: 'var(--primary)', marginBottom: 6 }}>
+                        🇰🇷 지문 전문 해석
+                      </div>
+                      {docTranslation}
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           {renderQuestionCard()}
         </div>

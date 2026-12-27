@@ -10,15 +10,17 @@ import {
   Filter,
   Keyboard,
   Languages,
+  Plus,
   RotateCcw,
   Sparkles,
   XCircle,
   Zap,
 } from 'lucide-react';
-import { ChoiceItem, ChoiceKey, MasteryProgress, PartType } from '../types/toeic';
+import { ChoiceItem, ChoiceKey, MasteryProgress, PartType, VocabItem } from '../types/toeic';
 import { PART5_QUESTIONS } from '../data/part5Data';
 import { PART6_PASSAGES } from '../data/part6Data';
 import { PART7_SETS } from '../data/part7Data';
+import { PART7_TRANSLATIONS } from '../data/part7Translations';
 import { renderHighlightedText, renderPart6Body } from '../utils/highlight';
 
 interface PartMasteryViewProps {
@@ -27,6 +29,7 @@ interface PartMasteryViewProps {
   progress: MasteryProgress;
   onRecordAnswer: (questionId: string, selected: ChoiceKey, correct: boolean, seconds: number) => void;
   onResetPart: (questionIds: string[]) => void;
+  onQuickAddWord?: (item: Omit<VocabItem, 'id' | 'part' | 'isCustom'>) => void;
 }
 
 const KEY_TO_CHOICE: Record<string, ChoiceKey> = {
@@ -53,7 +56,12 @@ export const PartMasteryView: React.FC<PartMasteryViewProps> = ({
   progress,
   onRecordAnswer,
   onResetPart,
+  onQuickAddWord,
 }) => {
+  const [showQuickVocab, setShowQuickVocab] = useState(false);
+  const [quickWord, setQuickWord] = useState('');
+  const [quickMeaning, setQuickMeaning] = useState('');
+  const [quickSavedMsg, setQuickSavedMsg] = useState(false);
   // Part 5 filters
   const [p5StatusFilter, setP5StatusFilter] = useState<'all' | 'unsolved' | 'wrong'>('all');
   const [p5CategoryFilter, setP5CategoryFilter] = useState<string>('all');
@@ -469,25 +477,96 @@ export const PartMasteryView: React.FC<PartMasteryViewProps> = ({
           ))}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <button
             type="button"
             className={`btn btn-sm ${showHighlights ? 'btn-soft' : 'btn-secondary'}`}
             onClick={() => setPeekClues((v) => !v)}
           >
             {showHighlights ? <Eye size={14} /> : <EyeOff size={14} />}
-            {showHighlights ? '단서 하이라이트 ON (H)' : '3초 단서 미리보기 (H)'}
+            {showHighlights ? '단서 ON (H)' : '단서 미리보기 (H)'}
           </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${showTranslation ? 'btn-soft' : 'btn-secondary'}`}
+            onClick={() => setShowTranslation((v) => !v)}
+          >
+            <Languages size={14} /> {showTranslation ? '해석 ON (T)' : '전문 해석 (T)'}
+          </button>
+          {onQuickAddWord && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setShowQuickVocab((v) => !v)}
+            >
+              <Plus size={14} /> 단어장 메모
+            </button>
+          )}
           <button
             type="button"
             className="btn btn-secondary btn-sm"
             onClick={() => onResetPart(partIds)}
             title="현재 파트 전체 기록 초기화"
           >
-            <RotateCcw size={14} /> 파트 초기화
+            <RotateCcw size={14} /> 초기화
           </button>
         </div>
       </div>
+
+      {/* Quick Add to Vocab Bar */}
+      {showQuickVocab && onQuickAddWord && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!quickWord.trim() || !quickMeaning.trim()) return;
+            onQuickAddWord({
+              word: quickWord.trim(),
+              pos: '어휘',
+              meaning: quickMeaning.trim(),
+              collocation: `${activePart.toUpperCase()} 풀이 중 저장`,
+            });
+            setQuickWord('');
+            setQuickMeaning('');
+            setQuickSavedMsg(true);
+            window.setTimeout(() => setQuickSavedMsg(false), 1800);
+          }}
+          className="card"
+          style={{
+            padding: '10px 14px',
+            marginBottom: 14,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            flexWrap: 'wrap',
+            background: '#fafbff',
+            borderColor: 'var(--primary-border)',
+          }}
+        >
+          <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--primary)' }}>
+            + 단어장 빠른 저장:
+          </span>
+          <input
+            type="text"
+            className="select-input"
+            placeholder="모르는 영단어/표현"
+            value={quickWord}
+            onChange={(e) => setQuickWord(e.target.value)}
+            required
+          />
+          <input
+            type="text"
+            className="select-input"
+            placeholder="한글 뜻"
+            value={quickMeaning}
+            onChange={(e) => setQuickMeaning(e.target.value)}
+            required
+          />
+          <button type="submit" className="btn btn-primary btn-sm">
+            저장
+          </button>
+          {quickSavedMsg && <span className="badge badge-emerald">단어장에 저장됨!</span>}
+        </form>
+      )}
 
       {/* PART 5 VIEW */}
       {activePart === 'part5' && (
@@ -946,43 +1025,73 @@ export const PartMasteryView: React.FC<PartMasteryViewProps> = ({
 
             <div className="split-pane">
               <div className="passage-box">
-                {set.docs.map((doc, dIdx) => (
-                  <div key={dIdx} className="doc-card">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                      <span className="badge badge-emerald">{doc.label}</span>
-                      <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                        {doc.docType}
-                      </span>
-                    </div>
-                    <h3 style={{ fontSize: '1.03rem', fontWeight: 800 }}>{doc.title}</h3>
-                    {doc.headerMeta && (
-                      <div className="doc-meta">
-                        {doc.headerMeta.map((line, mIdx) => (
-                          <div key={mIdx}>
+                {set.docs.map((doc, dIdx) => {
+                  const docTranslation =
+                    doc.translation || PART7_TRANSLATIONS[`${set.id}:${dIdx}`];
+                  return (
+                    <div key={dIdx} className="doc-card">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                        <span
+                          className={`badge ${
+                            set.setType === '삼중 지문' ? 'badge-rose' : 'badge-emerald'
+                          }`}
+                        >
+                          {doc.label}
+                        </span>
+                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                          {doc.docType}
+                        </span>
+                      </div>
+                      <h3 style={{ fontSize: '1.03rem', fontWeight: 800 }}>{doc.title}</h3>
+                      {doc.headerMeta && (
+                        <div className="doc-meta">
+                          {doc.headerMeta.map((line, mIdx) => (
+                            <div key={mIdx}>
+                              {renderHighlightedText(
+                                line,
+                                q.evidenceSnippets,
+                                showHighlights,
+                                'evidence'
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      <div className="passage-text">
+                        {doc.paragraphs.map((para, pIdx) => (
+                          <p key={pIdx}>
                             {renderHighlightedText(
-                              line,
+                              para,
                               q.evidenceSnippets,
                               showHighlights,
                               'evidence'
                             )}
-                          </div>
+                          </p>
                         ))}
                       </div>
-                    )}
-                    <div className="passage-text">
-                      {doc.paragraphs.map((para, pIdx) => (
-                        <p key={pIdx}>
-                          {renderHighlightedText(
-                            para,
-                            q.evidenceSnippets,
-                            showHighlights,
-                            'evidence'
-                          )}
-                        </p>
-                      ))}
+                      {showTranslation && docTranslation && (
+                        <div
+                          style={{
+                            marginTop: 14,
+                            padding: '12px 14px',
+                            borderRadius: 10,
+                            background: '#f8fafc',
+                            border: '1px solid var(--border)',
+                            fontSize: '0.86rem',
+                            color: 'var(--text-secondary)',
+                            whiteSpace: 'pre-line',
+                            lineHeight: 1.7,
+                          }}
+                        >
+                          <div style={{ fontWeight: 800, color: 'var(--primary)', marginBottom: 6 }}>
+                            🇰🇷 지문 전문 해석
+                          </div>
+                          {docTranslation}
+                        </div>
+                      )}
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="card" style={{ padding: 24 }}>

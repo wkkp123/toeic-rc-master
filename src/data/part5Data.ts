@@ -1,6 +1,8 @@
 import { Part5Question } from '../types/toeic';
 import { PART5_BATCH_2 } from './part5Batch2';
 import { PART5_BATCH_3 } from './part5Batch3';
+import { PART5_BATCH_4 } from './part5Batch4';
+import { PART5_BATCH_5 } from './part5Batch5';
 
 const PART5_BATCH_1: Part5Question[] = [
   {
@@ -239,4 +241,6 @@ export const PART5_QUESTIONS: Part5Question[] = [
   ...PART5_BATCH_1,
   ...PART5_BATCH_2,
   ...PART5_BATCH_3,
+  ...PART5_BATCH_4,
+  ...PART5_BATCH_5,
 ];

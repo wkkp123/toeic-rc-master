@@ -1,6 +1,7 @@
 import { Part7PassageSet } from '../types/toeic';
 import { PART7_BATCH_2 } from './part7Batch2';
 import { PART7_BATCH_3 } from './part7Batch3';
+import { PART7_TRIPLE_SETS } from './part7Triple';
 
 const PART7_BATCH_1: Part7PassageSet[] = [
   {
@@ -301,4 +302,5 @@ export const PART7_SETS: Part7PassageSet[] = [
   ...PART7_BATCH_1,
   ...PART7_BATCH_2,
   ...PART7_BATCH_3,
+  ...PART7_TRIPLE_SETS,
 ];
