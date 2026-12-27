@@ -1,6 +1,7 @@
 import { VocabItem } from '../types/toeic';
+import { CORE_VOCAB_BATCH_2 } from './vocabBatch2';
 
-export const CORE_VOCAB_LIST: VocabItem[] = [
+const CORE_VOCAB_BATCH_1: VocabItem[] = [
   // ===== PART 5 CORE 990 VOCAB =====
   { id: 'v-01', word: 'present', pos: '동사', meaning: '(영수증·신분증·서류를) 제시하다', collocation: 'present the original receipt / ID', part: 'Part 5', csatTip: '수능의 "선물/현재"가 아니라 토익에선 90% "제시하다"로 출제!' },
   { id: 'v-02', word: 'incur', pos: '동사', meaning: '(비용·수수료·위약금을) 발생시키다, 부담하다', collocation: 'incur additional charges / a penalty', part: 'Part 5', csatTip: '수능엔 거의 없지만 토익 Part 5·7 단골 필수 동사.' },
@@ -96,4 +97,9 @@ export const CORE_VOCAB_LIST: VocabItem[] = [
   { id: 'v-88', word: 'headcount', pos: '명사', meaning: '총 인원수 (= staff size / attendance)', collocation: 'bringing our final headcount to 42 people', part: 'Part 7' },
   { id: 'v-89', word: 'sanitation', pos: '명사', meaning: '위생 (health inspection의 패러프레이징)', collocation: 'safety and sanitation checks', part: 'Part 7' },
   { id: 'v-90', word: 'first-come, first-served', pos: '숙어', meaning: '선착순의 (= not assigned in advance)', collocation: 'seating is available on a first-come, first-served basis', part: 'Part 7' },
+];
+
+export const CORE_VOCAB_LIST: VocabItem[] = [
+  ...CORE_VOCAB_BATCH_1,
+  ...CORE_VOCAB_BATCH_2,
 ];

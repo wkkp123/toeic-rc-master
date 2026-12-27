@@ -181,7 +181,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             className="btn btn-soft btn-sm"
             onClick={onOpenVocab}
           >
-            <BookMarked size={15} /> 990 기출 단어장 (90+어휘)
+            <BookMarked size={15} /> 990 기출 단어장 (150어휘)
           </button>
           <button
             type="button"

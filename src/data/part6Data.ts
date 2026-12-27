@@ -2,6 +2,8 @@ import { Part6Passage } from '../types/toeic';
 import { PART6_BATCH_2 } from './part6Batch2';
 import { PART6_BATCH_3 } from './part6Batch3';
 import { PART6_BATCH_4 } from './part6Batch4';
+import { PART6_BATCH_5 } from './part6Batch5';
+import { PART6_BATCH_6 } from './part6Batch6';
 
 const PART6_BATCH_1: Part6Passage[] = [
   {
@@ -251,4 +253,6 @@ export const PART6_PASSAGES: Part6Passage[] = [
   ...PART6_BATCH_2,
   ...PART6_BATCH_3,
   ...PART6_BATCH_4,
+  ...PART6_BATCH_5,
+  ...PART6_BATCH_6,
 ];
