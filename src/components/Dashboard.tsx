@@ -182,7 +182,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             className="btn btn-soft btn-sm"
             onClick={onOpenVocab}
           >
-            <BookMarked size={15} /> 990 기출 단어장 ({CORE_VOCAB_LIST.length}어휘)
+            <BookMarked size={15} /> 단어장 (해커스 5,030 + RC 핵심 {CORE_VOCAB_LIST.length})
           </button>
           <button
             type="button"

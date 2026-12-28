@@ -863,3 +863,126 @@ button {
   border-radius: 8px;
   padding: 6px 10px;
 }
+
+/* Hackers Voca Integration */
+.voca-book-tabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.voca-book-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.voca-book-tab:hover {
+  background: var(--surface-subtle);
+  color: var(--text);
+}
+
+.voca-book-tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+
+.voca-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.voca-chip:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.voca-chip.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.voca-word-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text);
+  text-align: left;
+}
+
+.voca-meaning-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+  text-align: left;
+}
+
+.voca-masked {
+  background: var(--border) !important;
+  color: transparent !important;
+  border-radius: 6px;
+  padding: 1px 8px !important;
+  user-select: none;
+}
+
+.voca-quiz-opt {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.voca-quiz-opt:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.voca-quiz-opt:disabled {
+  cursor: default;
+}
+
+.voca-quiz-correct {
+  background: var(--emerald-soft) !important;
+  border-color: var(--emerald) !important;
+  color: var(--emerald) !important;
+}
+
+.voca-quiz-wrong {
+  background: var(--rose-soft) !important;
+  border-color: var(--rose) !important;
+  color: var(--rose) !important;
+}

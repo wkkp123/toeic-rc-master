@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { VocabItem } from '../types/toeic';
 import { CORE_VOCAB_LIST } from '../data/vocabData';
+import { HackersVocaView } from './HackersVocaView';
 
 interface VocabViewProps {
   customWords: VocabItem[];
@@ -36,6 +37,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
   onAddCustomWord,
   onDeleteCustomWord,
 }) => {
+  const [bookTab, setBookTab] = useState<'hackers' | 'rc990'>('hackers');
   const [mode, setMode] = useState<'list' | 'flashcard'>('list');
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<
@@ -88,7 +90,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
 
   // Flashcard keyboard shortcuts
   useEffect(() => {
-    if (mode !== 'flashcard' || !activeCard) return;
+    if (bookTab !== 'rc990' || mode !== 'flashcard' || !activeCard) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
@@ -117,7 +119,7 @@ export const VocabView: React.FC<VocabViewProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mode, activeCard, filteredWords.length, masteredIds, onToggleMastered]);
+  }, [bookTab, mode, activeCard, filteredWords.length, masteredIds, onToggleMastered]);
 
   const handleAddSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -139,7 +141,29 @@ export const VocabView: React.FC<VocabViewProps> = ({
 
   return (
     <div>
-      {/* Header Summary Card */}
+      {/* Vocabulary Book Switcher */}
+      <div className="voca-book-tabs">
+        <button
+          type="button"
+          className={`voca-book-tab ${bookTab === 'hackers' ? 'active' : ''}`}
+          onClick={() => setBookTab('hackers')}
+        >
+          <BookMarked size={16} /> 해커스 기출 보카 (Day 01~30 · 5,030단어)
+        </button>
+        <button
+          type="button"
+          className={`voca-book-tab ${bookTab === 'rc990' ? 'active' : ''}`}
+          onClick={() => setBookTab('rc990')}
+        >
+          <Layers size={16} /> 990 RC 핵심 단어장 &amp; 내 단어 ({allWords.length})
+        </button>
+      </div>
+
+      {bookTab === 'hackers' ? (
+        <HackersVocaView />
+      ) : (
+        <>
+          {/* Header Summary Card */}
       <div
         className="card"
         style={{
@@ -569,6 +593,8 @@ export const VocabView: React.FC<VocabViewProps> = ({
             </span>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
