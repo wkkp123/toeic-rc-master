@@ -16,6 +16,7 @@ import {
   Star,
   Volume2,
 } from 'lucide-react';
+import { speakEnglish } from '../utils/speech';
 
 type HackersRawRow = [
   number, // id
@@ -88,13 +89,7 @@ function loadSavedState(): SavedVocaState {
 }
 
 function speakWord(text: string) {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const clean = text.replace(/\s*\(.*?\)/g, '').trim();
-  const u = new SpeechSynthesisUtterance(clean);
-  u.lang = 'en-US';
-  u.rate = 0.95;
-  window.speechSynthesis.speak(u);
+  speakEnglish(text);
 }
 
 export const HackersVocaView: React.FC = () => {
